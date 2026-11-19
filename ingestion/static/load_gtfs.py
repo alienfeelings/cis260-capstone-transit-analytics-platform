@@ -1,13 +1,13 @@
 import os
 import csv
-from idlelib.iomenu import encoding
-from os import read
+import logging
 from pathlib import Path
 
 import psycopg
 from dotenv import load_dotenv
 
-from database.test_pg_connection import DB_HOST
+
+logger = logging.getLogger(__name__)
 
 # ============================================================
 # PROJECT PATHS
@@ -49,13 +49,75 @@ def clean_float(value):
     return float(value)
 
 # ============================================================
+# VALIDATE GTFS SOURCE FILES
+# ============================================================
+
+def validate_gtfs_files():
+
+    required_files = {
+        "routes.txt": {"route_id", "route_type"},
+        "stops.txt": {"stop_id", "stop_name"},
+        "trips.txt": {"trip_id", "route_id", "service_id"},
+        "stop_times.txt": {
+            "trip_id",
+            "stop_id",
+            "stop_sequence",
+            "arrival_time",
+            "departure_time"
+        }
+    }
+
+    for filename, required_columns in required_files.items():
+
+        file_path = GTFS_DIR / filename
+
+        if not file_path.is_file():
+            raise FileNotFoundError(
+                f"Missing GTFS file: {file_path}"
+            )
+
+        with file_path.open(
+            mode="r",
+            encoding="utf-8-sig",
+            newline=""
+        ) as file:
+
+            reader = csv.DictReader(file)
+
+            actual_columns = set(reader.fieldnames or [])
+
+            missing_columns = required_columns - actual_columns
+
+            if missing_columns:
+                raise ValueError(
+                    f"{filename} missing columns: {missing_columns}"
+                )
+
+            if next(reader, None) is None:
+                raise ValueError(
+                    f"{filename} contains no data rows."
+                )
+
+        logger.info(
+            "Validated GTFS source file: %s",
+            filename
+        )
+
+    logger.info(
+        "All GTFS source files passed preliminary validation."
+    )
+
+# ============================================================
 # LOAD ROUTES
 # ============================================================
 
 def load_routes(cursor):
     file_path = GTFS_DIR / "routes.txt"
 
-    print("\nLoading routes...")
+    logger.info(
+        "Loading GTFS routes from %s",
+        file_path
+    )
 
     with file_path.open(
         mode="r",
@@ -95,7 +157,10 @@ def load_routes(cursor):
                     clean_int(row.get("route_sort_order"))
                 ])
                 count += 1
-    print(f"Loaded {count:,} routes.")
+    logger.info(
+        "Copied %d route records.",
+        count
+    )
 
 # ============================================================
 # LOAD STOPS
@@ -104,7 +169,10 @@ def load_routes(cursor):
 def load_stops(cursor):
     file_path = GTFS_DIR / "stops.txt"
 
-    print("\nLoading stops...")
+    logger.info(
+        "Loading GTFS stops from %s",
+        file_path
+    )
 
     with file_path.open(
         mode="r",
@@ -154,7 +222,10 @@ def load_stops(cursor):
                 ])
                 count += 1
 
-    print(f"Loaded {count:,} stops.")
+    logger.info(
+        "Copied %d stop records.",
+        count
+    )
 
 # ============================================================
 # LOAD TRIPS
@@ -163,7 +234,10 @@ def load_stops(cursor):
 def load_trips(cursor):
     file_path = GTFS_DIR / "trips.txt"
 
-    print("\nLoading trips...")
+    logger.info(
+        "Loading GTFS trips from %s",
+        file_path
+    )
 
     with file_path.open(
         mode="r",
@@ -201,7 +275,10 @@ def load_trips(cursor):
                      clean_int(row.get("wheelchair_accessible"))
                  ])
                  count += 1
-    print(f"Loaded {count:,} trips.")
+    logger.info(
+        "Copied %d trip records.",
+        count
+    )
 
 # ============================================================
 # LOAD STOP TIMES
@@ -210,7 +287,10 @@ def load_trips(cursor):
 def load_stop_times(cursor):
     file_path = GTFS_DIR / "stop_times.txt"
 
-    print("\nLoading stop times...")
+    logger.info(
+        "Loading GTFS stop times from %s",
+        file_path
+    )
 
     with file_path.open(
         mode="r",
@@ -250,14 +330,20 @@ def load_stop_times(cursor):
                 ])
                 count += 1
     # We use .get() to intentionally extract only the columns we need.
-    print(f"Loaded {count:,} stop times.")
+    logger.info(
+        "Copied %d stop times records.",
+        count
+    )
 
 # ============================================================
 # MAIN GTFS LOAD
 # ============================================================
 
 def load_gtfs():
-    print("Connecting to PostgreSQL...")
+
+    validate_gtfs_files()
+
+    logger.info("Connecting to PostgreSQL.")
 
     connection = psycopg.connect(
         host=DB_HOST,
@@ -266,7 +352,7 @@ def load_gtfs():
         user=DB_USER,
         password=DB_PASSWORD
     )
-    print("Connected.")
+    logger.info("Connected to PostgreSQL.")
 
     #temporary
     # with connection.cursor() as cursor:
@@ -306,7 +392,7 @@ def load_gtfs():
                     trips,
                     stops,
                     routes
-                CASCADE;
+                RESTRICT;
             """)
 
             # Foreign-key order matters.
@@ -316,12 +402,18 @@ def load_gtfs():
             load_stop_times(cursor)
 
         connection.commit()
-        print("\nGTFS load completed successfully.")
+
+        logger.info(
+            "GTFS load completed and committed successfully."
+        )
 
     except Exception:
         # Atomic loading. If something failed, undo entire load.
         connection.rollback()
-        print("\nGTFS load failed. Changes rolled back.")
+
+        logger.exception(
+            "GTFS load failed. Transaction rolled back."
+        )
         raise
 
     finally:

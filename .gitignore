@@ -6,3 +6,4 @@ data/
 spark/checkpoints/
 .idea/
 .vscode/
+mbta_pipeline_before_gtfs_refresh.backup

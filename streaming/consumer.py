@@ -1,25 +1,44 @@
 import json
-import os
 import logging
+import os
 from datetime import datetime
 from pathlib import Path
 
 import psycopg
 from dotenv import load_dotenv
+from confluent_kafka import Consumer, KafkaException
+
+from logging_config import setup_logging
 
 from transformations.vehicles_transform import (
     transform_vehicle,
     load_vehicle_records
 )
 
-from confluent_kafka import Consumer, KafkaException
-from logging_config import setup_logging
-from streaming.producer import KAFKA_CONFIG
+from transformations.predictions_transform import (
+    transform_prediction,
+    load_prediction_records
+)
+
+from transformations.alerts_transform import (
+    transform_alert,
+    load_alert_records
+)
+
 
 logger = logging.getLogger(__name__)
 
+
+# ---------------------------------------------------------
+# PROJECT / DATABASE CONFIGURATION
+# ---------------------------------------------------------
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(PROJECT_ROOT / ".env")
+
+load_dotenv(
+    PROJECT_ROOT / ".env"
+)
+
 
 DB_HOST = os.getenv("POSTGRES_HOST")
 DB_PORT = os.getenv("POSTGRES_PORT")
@@ -27,150 +46,324 @@ DB_NAME = os.getenv("POSTGRES_DB")
 DB_USER = os.getenv("POSTGRES_USER")
 DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 
+
+# ---------------------------------------------------------
+# KAFKA CONFIGURATION
+# ---------------------------------------------------------
+
 KAFKA_CONFIG = {
-    # Same Kafka broker your producer uses.
     "bootstrap.servers": "127.0.0.1:9092",
-
-    # Kafka consumers belong to consumer groups.
-    "group.id": "mbta-vehicle-consumer",
-
-    # If this consumer group has never read this topic before, start at the oldest available message.
+    "group.id": "mbta-realtime-consumer",
     "auto.offset.reset": "earliest",
-
-    # Explicitly control when Kafka considers a vehicle successfully processed.
     "enable.auto.commit": False
 }
 
-TOPIC = "mbta-vehicles"
 
-def consume_vehicles():
+TOPICS = [
+    "mbta-vehicles",
+    "mbta-predictions",
+    "mbta-alerts"
+]
 
-    # Creates consumer
-    consumer = Consumer(KAFKA_CONFIG)
-    # Means: Listen for messages from mbta-vehicles.
-    consumer.subscribe([TOPIC])
 
-    logger.info(
-        "Subscribed to Kafka topic: %s",
-        TOPIC
-    )
-    connection = psycopg.connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD
-    )
-    logger.info(
-        "Connected to PostgreSQL for Kafka vehicle ingestion."
-    )
+# ---------------------------------------------------------
+# STREAM CONFIGURATION
+# ---------------------------------------------------------
+
+STREAM_CONFIG = {
+
+    "mbta-vehicles": {
+        "record_type": "vehicle",
+        "payload_key": "vehicle",
+        "transform": transform_vehicle,
+        "load": load_vehicle_records
+    },
+
+    "mbta-predictions": {
+        "record_type": "prediction",
+        "payload_key": "prediction",
+        "transform": transform_prediction,
+        "load": load_prediction_records
+    },
+
+    "mbta-alerts": {
+        "record_type": "alert",
+        "payload_key": "alert",
+        "transform": transform_alert,
+        "load": load_alert_records
+    }
+}
+
+
+# ---------------------------------------------------------
+# CONSUMER
+# ---------------------------------------------------------
+
+def consume_realtime():
+
+    consumer = None
+    connection = None
 
     try:
+
+        consumer = Consumer(
+            KAFKA_CONFIG
+        )
+
+        consumer.subscribe(
+            TOPICS
+        )
+
+        logger.info(
+            "Subscribed to Kafka topics: %s",
+            ", ".join(TOPICS)
+        )
+
+
+        connection = psycopg.connect(
+            host=DB_HOST,
+            port=DB_PORT,
+            dbname=DB_NAME,
+            user=DB_USER,
+            password=DB_PASSWORD
+        )
+
+        logger.info(
+            "Connected to PostgreSQL for Kafka ingestion."
+        )
+
+
         while True:
-            # poll() -> "Kafka, do you have another vehicle for me?"
-            message = consumer.poll(timeout=1.0)
+
+            message = consumer.poll(
+                timeout=1.0
+            )
+
 
             if message is None:
                 continue
+
+
             if message.error():
-                raise KafkaException(message.error())
+                raise KafkaException(
+                    message.error()
+                )
+
+
+            topic = message.topic()
+
+            stream = STREAM_CONFIG.get(
+                topic
+            )
+
+
+            # This should not normally happen because
+            # we only subscribe to known topics.
+            if stream is None:
+
+                logger.warning(
+                    "Received message from unknown topic: %s",
+                    topic
+                )
+
+                consumer.commit(
+                    message=message,
+                    asynchronous=False
+                )
+
+                continue
+
+
+            # -------------------------------------------------
+            # DECODE KAFKA MESSAGE
+            # -------------------------------------------------
 
             try:
-                # vehicle = json.loads(
-                #     message.value().decode("utf-8")
-                # )
+
                 payload = json.loads(
                     message.value().decode("utf-8")
                 )
-                vehicle = payload["vehicle"]
+
                 collected_at = datetime.fromisoformat(
                     payload["collected_at"]
                 )
 
-                logger.info(
-                    "Received vehicle %s from Kafka.",
-                    vehicle.get("id", "unknown")
-                )
+                record = payload[
+                    stream["payload_key"]
+                ]
 
-                transformed_vehicle = transform_vehicle(
-                    vehicle,
-                    collected_at
-                )
+            except (
+                json.JSONDecodeError,
+                UnicodeDecodeError,
+                KeyError,
+                TypeError,
+                ValueError
+            ) as error:
 
-                if transformed_vehicle is None:
-                    logger.warning(
-                        "Vehicle %s could not be transformed.",
-                        vehicle.get("id", "unknown")
-                    )
-                    consumer.commit(
-                        message=message,
-                        asynchronous=False
-                    )
-                    continue
-
-            except json.JSONDecodeError as error:
                 logger.error(
-                    "Failed to decode Kafka message: %s",
+                    "Malformed message from topic %s: %s",
+                    topic,
                     error
                 )
+
+                # The message itself is invalid.
+                # Retrying it would not fix anything.
+                consumer.commit(
+                    message=message,
+                    asynchronous=False
+                )
+
                 continue
 
+
+            record_type = stream[
+                "record_type"
+            ]
+
+            record_id = record.get(
+                "id",
+                "unknown"
+            )
+
+            logger.info(
+                "Received %s %s from Kafka topic %s.",
+                record_type,
+                record_id,
+                topic
+            )
+
+
+            # -------------------------------------------------
+            # TRANSFORM
+            # -------------------------------------------------
+
+            transformed_record = stream[
+                "transform"
+            ](
+                record,
+                collected_at
+            )
+
+
+            if transformed_record is None:
+
+                logger.warning(
+                    "%s %s could not be transformed.",
+                    record_type.capitalize(),
+                    record_id
+                )
+
+                # Invalid transformation input will not
+                # improve if we retry the same message.
+                consumer.commit(
+                    message=message,
+                    asynchronous=False
+                )
+
+                continue
+
+
+            # -------------------------------------------------
+            # POSTGRESQL LOAD
+            # -------------------------------------------------
+
             try:
+
                 with connection.cursor() as cursor:
-                    rows_loaded = load_vehicle_records(
+
+                    stream["load"](
                         cursor,
-                        [transformed_vehicle]
+                        [transformed_record]
                     )
+
                 connection.commit()
 
                 logger.info(
-                    "Loaded vehicle %s into PostgreSQL.",
-                    transformed_vehicle["vehicle_id"]
+                    "Loaded %s %s into PostgreSQL.",
+                    record_type,
+                    record_id
                 )
 
+
             except Exception:
+
                 connection.rollback()
 
                 logger.exception(
-                    "Failed to load vehicle %s into PostgreSQL.",
-                    vehicle.get("id", "unknown")
+                    "Failed to load %s %s into PostgreSQL.",
+                    record_type,
+                    record_id
                 )
-                continue
 
-            # Commit the offset
+                # IMPORTANT:
+                # Stop the consumer instead of processing
+                # later offsets.
+                #
+                # Because this Kafka offset was NOT committed,
+                # the message can be retried after restart.
+                raise
+
+
+            # -------------------------------------------------
+            # KAFKA OFFSET COMMIT
+            # -------------------------------------------------
+
             consumer.commit(
                 message=message,
                 asynchronous=False
             )
-            # An offset is essentially Kafka's position number for a message within a partition.
 
             logger.info(
-                "Committed Kafka offset %d for partition %d.",
+                "Committed Kafka offset %d for topic %s partition %d.",
                 message.offset(),
+                topic,
                 message.partition()
             )
 
+
     except KeyboardInterrupt:
+
+        # EXACT LOCATION:
+        # inside KeyboardInterrupt handler
         logger.info(
             "Kafka consumer stopped by user."
         )
 
+
     except KafkaException:
-        logger.info(
+
+        logger.exception(
             "Kafka consumer encountered an error."
         )
 
-    finally:
-        logger.info(
-            "Closing Kafka consumer."
-        )
-        consumer.close()
 
-        logger.info(
-            "Closing PostgreSQL connection."
+    except Exception:
+
+        logger.exception(
+            "Realtime ingestion consumer stopped because of an unexpected error."
         )
-        connection.close()
+
+
+    finally:
+
+        if consumer is not None:
+            logger.info(
+                "Closing Kafka consumer."
+            )
+
+            consumer.close()
+
+
+        if connection is not None:
+            logger.info(
+                "Closing PostgreSQL connection."
+            )
+
+            connection.close()
+
 
 if __name__ == "__main__":
+
     setup_logging()
-    consume_vehicles()
+
+    consume_realtime()

@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import requests
 from dotenv import load_dotenv
 
+#kafka
 from streaming.producer import (
     send_alert,
     flush_producer
@@ -82,6 +83,7 @@ def collect_alerts():
                      error)
         return
 
+    # publishing alerts into kafka topic
     try:
         logger.info(
             "Publishing %d alert records to Kafka.",

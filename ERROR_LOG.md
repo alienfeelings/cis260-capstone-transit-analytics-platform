@@ -147,3 +147,21 @@ using Ctrl+C gives consumer.close() a chance to run properly.
     - $env:KAFKA_HEAP_OPTS="-Xmx1G -Xms1G"
     - .\bin\windows\kafka-server-start.bat config\server.properties
     - Then test connection with: Test-NetConnection 127.0.0.1 -Port 9092
+    - Test broker:
+      - .\bin\windows\kafka-broker-api-versions.bat --bootstrap-server 127.0.0.1:9092
+
+Airflow
+====
+
+-Start Airflow env on Ubuntu terminal:
+wsl -d Ubuntu (Windows machine)
+source ~/airflow-venv/bin/activate
+export AIRFLOW_HOME=~/airflow
+airflow standalone
+
+Edit .conf if having trouble making airflow-pg connection
+
+to login into airflow dashboard:
+un: admin
+pw: retrieve with command below
+cat ~/airflow/simple_auth_manager_passwords.json.generated
