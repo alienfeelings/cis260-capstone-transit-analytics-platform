@@ -150,6 +150,10 @@ using Ctrl+C gives consumer.close() a chance to run properly.
     - Test broker:
       - .\bin\windows\kafka-broker-api-versions.bat --bootstrap-server 127.0.0.1:9092
 
+  - If kafka broker won't start, might be because:
+    - it didn't shut down properly
+    - still recognizing deleted files or OS wont let it delete files
+
 Airflow
 ====
 
