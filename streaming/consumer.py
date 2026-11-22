@@ -52,7 +52,10 @@ DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 # ---------------------------------------------------------
 
 KAFKA_CONFIG = {
-    "bootstrap.servers": "127.0.0.1:9092",
+    "bootstrap.servers": os.getenv(
+        "KAFKA_BOOTSTRAP_SERVERS",
+        "127.0.0.1:9092"
+    ),
     "group.id": "mbta-realtime-consumer",
     "auto.offset.reset": "earliest",
     "enable.auto.commit": False
