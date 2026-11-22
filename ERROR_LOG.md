@@ -153,6 +153,28 @@ using Ctrl+C gives consumer.close() a chance to run properly.
   - If kafka broker won't start, might be because:
     - it didn't shut down properly
     - still recognizing deleted files or OS wont let it delete files
+  - Kafka does not run well in Windows
+    - create a kafka broker container in docker so it lives in a linux env
+      - recreate mbta topics in terminal
+      - One useful command to keep handy from now on is:
+      docker ps --filter "name=mbta-kafka"
+      - If it says Up, Kafka is running. If nothing appears, start it with:
+       docker start mbta-kafka
+
+    - run the consumer first as a module instead from the terminal inside project root:
+      python -m streaming.consumer
+    - then run the producer
+    - then run run_collectors.py
+
+      - start broker: docker start mbta-kafka
+      - stop broker: docker stop mbta-kafka
+      
+      ### Normal ingestion flow
+    - docker start mbta-kafka
+    - python -m streaming.consumer
+    - python -m ingestion.realtime.run_collectors
+    - PostgreSQL
+    - Streamlit dashboard
 
 Airflow
 ====
@@ -169,3 +191,10 @@ to login into airflow dashboard:
 un: admin
 pw: retrieve with command below
 cat ~/airflow/simple_auth_manager_passwords.json.generated
+
+
+Streamlit dashboard
+====
+starting dashboard from project root terminal:
+- docker run --rm -d --name mbta-dashboard -p 127.0.0.1:8501:8501 --env-file .env -e POSTGRES_HOST=host.docker.internal mbta-dashboard:dev
+- paste "http://localhost:8501/" in your browser

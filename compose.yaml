@@ -1,0 +1,38 @@
+
+services:
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mbta-dashboard:dev
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: host.docker.internal
+
+    restart: unless-stopped
+
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.collector
+    image: mbta-collector:dev
+
+    env_file:
+      - .env
+
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "127.0.0.1:9092"
+
+    network_mode: "container:mbta-kafka"
+
+    volumes:
+      - ./data/raw:/app/data/raw
+
+    restart: "no"

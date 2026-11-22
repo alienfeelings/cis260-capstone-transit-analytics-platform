@@ -12455,3 +12455,1261 @@ on 0.
 2026-11-20 17:14:17,344 | INFO | streaming.producer | Kafka producer flush completed successfully.
 2026-11-20 17:14:17,344 | INFO | ingestion.realtime.alerts | Published 3 alert records to Kafka successfully.
 2026-11-20 17:14:17,345 | INFO | __main__ | ========== MBTA collection run finished ==========
+2026-11-21 17:22:50,727 | INFO | __main__ | Subscribed to Kafka topics: mbta-vehicles, mbta-predictions, mbta-alerts
+2026-11-21 17:22:50,775 | INFO | __main__ | Connected to PostgreSQL for Kafka ingestion.
+2026-11-21 17:27:09,737 | INFO | __main__ | ========== MBTA collection run started ==========
+2026-11-21 17:27:09,737 | INFO | __main__ | Starting vehicle collector.
+2026-11-21 17:27:10,129 | INFO | ingestion.realtime.vehicles | Vehicle API request successful.
+2026-11-21 17:27:10,129 | INFO | ingestion.realtime.vehicles | Vehicle API returned 12 records.
+2026-11-21 17:27:10,133 | INFO | ingestion.realtime.vehicles | Vehicle snapshot saved: C:\Users\kahnm\PycharmProjects\cis260-capstone-transit-analytics-platform\data\raw\vehicles\vehicles_2026-11-21_17-27-10.json
+2026-11-21 17:27:10,134 | INFO | ingestion.realtime.vehicles | Publishing 12 vehicle records to Kafka.
+2026-11-21 17:27:10,134 | INFO | streaming.producer | Sending vehicle R-548CC844 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,134 | INFO | streaming.producer | Sending vehicle R-548CC842 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,134 | INFO | streaming.producer | Sending vehicle R-548CC841 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,135 | INFO | streaming.producer | Sending vehicle R-548CC698 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,135 | INFO | streaming.producer | Sending vehicle R-548CC20B to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,135 | INFO | streaming.producer | Sending vehicle R-548CBFE9 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,135 | INFO | streaming.producer | Sending vehicle R-548CBDD5 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,136 | INFO | streaming.producer | Sending vehicle R-548CBDCB to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,136 | INFO | streaming.producer | Sending vehicle R-548CBDCA to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,136 | INFO | streaming.producer | Sending vehicle R-548CB8D3 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,137 | INFO | streaming.producer | Sending vehicle R-548CB895 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,137 | INFO | streaming.producer | Sending vehicle R-548CABD0 to Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,137 | INFO | streaming.producer | Flushing remaining Kafka messages.
+2026-11-21 17:27:10,198 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,198 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,199 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,200 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,200 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,200 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,200 | INFO | streaming.producer | Kafka message delivered to topic mbta-vehicles, partition 0.
+2026-11-21 17:27:10,200 | INFO | streaming.producer | Kafka producer flush completed successfully.
+2026-11-21 17:27:10,200 | INFO | ingestion.realtime.vehicles | Published 12 vehicle records to Kafka successfully.
+2026-11-21 17:27:10,202 | INFO | __main__ | Starting prediction collector.
+2026-11-21 17:27:10,204 | INFO | __main__ | Received vehicle R-548CC844 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,210 | INFO | __main__ | Loaded vehicle R-548CC844 into PostgreSQL.
+2026-11-21 17:27:10,225 | INFO | __main__ | Committed Kafka offset 0 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,225 | INFO | __main__ | Received vehicle R-548CC842 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,226 | INFO | __main__ | Loaded vehicle R-548CC842 into PostgreSQL.
+2026-11-21 17:27:10,228 | INFO | __main__ | Committed Kafka offset 1 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,229 | INFO | __main__ | Received vehicle R-548CC841 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,230 | INFO | __main__ | Loaded vehicle R-548CC841 into PostgreSQL.
+2026-11-21 17:27:10,232 | INFO | __main__ | Committed Kafka offset 2 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,233 | INFO | __main__ | Received vehicle R-548CC698 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,233 | INFO | __main__ | Loaded vehicle R-548CC698 into PostgreSQL.
+2026-11-21 17:27:10,235 | INFO | __main__ | Committed Kafka offset 3 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,236 | INFO | __main__ | Received vehicle R-548CC20B from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,237 | INFO | __main__ | Loaded vehicle R-548CC20B into PostgreSQL.
+2026-11-21 17:27:10,239 | INFO | __main__ | Committed Kafka offset 4 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,239 | INFO | __main__ | Received vehicle R-548CBFE9 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,240 | INFO | __main__ | Loaded vehicle R-548CBFE9 into PostgreSQL.
+2026-11-21 17:27:10,243 | INFO | __main__ | Committed Kafka offset 5 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,243 | INFO | __main__ | Received vehicle R-548CBDD5 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,244 | INFO | __main__ | Loaded vehicle R-548CBDD5 into PostgreSQL.
+2026-11-21 17:27:10,246 | INFO | __main__ | Committed Kafka offset 6 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,246 | INFO | __main__ | Received vehicle R-548CBDCB from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,247 | INFO | __main__ | Loaded vehicle R-548CBDCB into PostgreSQL.
+2026-11-21 17:27:10,250 | INFO | __main__ | Committed Kafka offset 7 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,250 | INFO | __main__ | Received vehicle R-548CBDCA from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,251 | INFO | __main__ | Loaded vehicle R-548CBDCA into PostgreSQL.
+2026-11-21 17:27:10,253 | INFO | __main__ | Committed Kafka offset 8 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,253 | INFO | __main__ | Received vehicle R-548CB8D3 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,255 | INFO | __main__ | Loaded vehicle R-548CB8D3 into PostgreSQL.
+2026-11-21 17:27:10,257 | INFO | __main__ | Committed Kafka offset 9 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,257 | INFO | __main__ | Received vehicle R-548CB895 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,259 | INFO | __main__ | Loaded vehicle R-548CB895 into PostgreSQL.
+2026-11-21 17:27:10,261 | INFO | __main__ | Committed Kafka offset 10 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,262 | INFO | __main__ | Received vehicle R-548CABD0 from Kafka topic mbta-vehicles.
+2026-11-21 17:27:10,263 | INFO | __main__ | Loaded vehicle R-548CABD0 into PostgreSQL.
+2026-11-21 17:27:10,265 | INFO | __main__ | Committed Kafka offset 11 for topic mbta-vehicles partition 0.
+2026-11-21 17:27:10,563 | INFO | ingestion.realtime.predictions | Prediction API request successful.
+2026-11-21 17:27:10,564 | INFO | ingestion.realtime.predictions | Prediction API returned 124 records.
+2026-11-21 17:27:10,572 | INFO | ingestion.realtime.predictions | Prediction snapshot saved: C:\Users\kahnm\PycharmProjects\cis260-capstone-transit-analytics-platform\data\raw\predictions\predictions_2026-11-21_17-27-10.json
+2026-11-21 17:27:10,572 | INFO | ingestion.realtime.predictions | Publishing 124 prediction records to Kafka.
+2026-11-21 17:27:10,573 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-Alewife-02-1-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,573 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096272-70105-1-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,573 | INFO | streaming.producer | Sending prediction prediction-81013028-70082-120-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,573 | INFO | streaming.producer | Sending prediction prediction-81013028-70080-130-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,574 | INFO | streaming.producer | Sending prediction prediction-81013028-70078-140-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,574 | INFO | streaming.producer | Sending prediction prediction-81013028-70076-150-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,574 | INFO | streaming.producer | Sending prediction prediction-81013028-70074-160-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,574 | INFO | streaming.producer | Sending prediction prediction-81013028-70072-170-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,574 | INFO | streaming.producer | Sending prediction prediction-81013028-70070-180-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,575 | INFO | streaming.producer | Sending prediction prediction-81013028-70068-190-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,575 | INFO | streaming.producer | Sending prediction prediction-81013028-70066-200-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,575 | INFO | streaming.producer | Sending prediction prediction-81013028-70064-210-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,575 | INFO | streaming.producer | Sending prediction prediction-81013028-70061-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,575 | INFO | streaming.producer | Sending prediction prediction-81013027-70082-120-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,576 | INFO | streaming.producer | Sending prediction prediction-81013027-70080-130-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,576 | INFO | streaming.producer | Sending prediction prediction-81013027-70078-140-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,576 | INFO | streaming.producer | Sending prediction prediction-81013027-70076-150-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,576 | INFO | streaming.producer | Sending prediction prediction-81013027-70074-160-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,576 | INFO | streaming.producer | Sending prediction prediction-81013027-70072-170-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81013027-70070-180-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81013027-70068-190-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81013027-70066-200-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81013027-70064-210-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81013027-70061-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,577 | INFO | streaming.producer | Sending prediction prediction-81012896-70061-1-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70063-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70065-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70067-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70069-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70071-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70073-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,578 | INFO | streaming.producer | Sending prediction prediction-81012896-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012896-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012896-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012896-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012895-70061-1-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012895-70063-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,579 | INFO | streaming.producer | Sending prediction prediction-81012895-70065-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,580 | INFO | streaming.producer | Sending prediction prediction-81012895-70067-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,580 | INFO | streaming.producer | Sending prediction prediction-81012895-70069-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,580 | INFO | streaming.producer | Sending prediction prediction-81012895-70071-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,580 | INFO | streaming.producer | Sending prediction prediction-81012895-70073-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,580 | INFO | streaming.producer | Sending prediction prediction-81012895-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012895-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012895-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012895-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012670-70094-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012669-70094-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012668-70094-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012573-70097-180-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012573-70099-190-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,581 | INFO | streaming.producer | Sending prediction prediction-81012573-70101-200-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012573-70103-210-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012573-70105-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012478-70105-1-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012478-70104-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012478-70102-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012478-70100-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,582 | INFO | streaming.producer | Sending prediction prediction-81012478-70098-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096233-70100-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096248-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70074-160-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096265-70068-190-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096257-70073-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70067-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,583 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096251-70104-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-81012761-70087-140-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096233-70098-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70072-170-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096248-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096271-70105-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096265-70066-200-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,584 | INFO | streaming.producer | Sending prediction prediction-81012668-70092-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,585 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096257-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,585 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70063-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,585 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096251-70102-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,585 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096248-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,585 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70070-180-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-81012668-70090-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-81012761-70089-150-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096265-70064-210-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70065-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70069-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,586 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096251-70100-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Sending prediction prediction-81012761-70091-160-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096257-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Sending prediction prediction-81012668-70088-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,587 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,588 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-Alewife-02-1-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,588 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,588 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,588 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,588 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,588 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,589 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,589 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,589 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,589 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,589 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,590 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,591 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,592 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-Alewife-02-1-Red into PostgreSQL.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70067-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,592 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,593 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | __main__ | Committed Kafka offset 0 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | __main__ | Received prediction prediction-ADDED-1585096272-70105-1-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,594 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,595 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,596 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,597 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,597 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,597 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,597 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,597 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,598 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,598 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70068-190-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,598 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70071-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,598 | INFO | __main__ | Committed Kafka offset 1 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,598 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096251-70098-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,598 | INFO | __main__ | Received prediction prediction-81013028-70082-120-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,598 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096265-70061-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096257-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-81012761-70093-170-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096248-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70073-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70066-200-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,599 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70069-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70064-210-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | __main__ | Loaded prediction prediction-81013028-70082-120-Red into PostgreSQL.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-81012668-70086-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096272-70104-10-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096257-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,600 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70071-50-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-81012669-70092-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096274-70061-220-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096272-70102-20-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70073-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,601 | INFO | streaming.producer | Sending prediction prediction-81012669-70090-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,602 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,602 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096272-70100-30-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,602 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70075-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,602 | INFO | streaming.producer | Sending prediction prediction-81012669-70088-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,602 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096272-70098-40-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70077-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096278-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | __main__ | Committed Kafka offset 2 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70079-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | __main__ | Received prediction prediction-81013028-70080-130-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-81012669-70086-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-81012670-70092-60-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,603 | INFO | streaming.producer | Sending prediction prediction-81012670-70090-70-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,604 | INFO | streaming.producer | Sending prediction prediction-ADDED-1585096284-70081-100-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,604 | INFO | streaming.producer | Sending prediction prediction-81012670-70088-80-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,604 | INFO | streaming.producer | Sending prediction prediction-81012670-70086-90-Red to Kafka topic mbta-predictions.
+2026-11-21 17:27:10,604 | INFO | __main__ | Loaded prediction prediction-81013028-70080-130-Red into PostgreSQL.
+2026-11-21 17:27:10,604 | INFO | streaming.producer | Flushing remaining Kafka messages.
+2026-11-21 17:27:10,607 | INFO | __main__ | Committed Kafka offset 3 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,607 | INFO | __main__ | Received prediction prediction-81013028-70078-140-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,609 | INFO | __main__ | Loaded prediction prediction-81013028-70078-140-Red into PostgreSQL.
+2026-11-21 17:27:10,609 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,609 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,609 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,609 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,610 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,611 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,611 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,612 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,612 | INFO | __main__ | Committed Kafka offset 4 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,612 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,612 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,612 | INFO | __main__ | Received prediction prediction-81013028-70076-150-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,612 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,612 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,613 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,613 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,613 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,613 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,614 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,614 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,614 | INFO | __main__ | Loaded prediction prediction-81013028-70076-150-Red into PostgreSQL.
+2026-11-21 17:27:10,614 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,615 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,615 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,616 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,616 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,616 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,616 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,617 | INFO | __main__ | Committed Kafka offset 5 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,618 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,618 | INFO | __main__ | Received prediction prediction-81013028-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,618 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,618 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,618 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | __main__ | Loaded prediction prediction-81013028-70074-160-Red into PostgreSQL.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,619 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,620 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,621 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,622 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,622 | INFO | streaming.producer | Kafka message delivered to topic mbta-predictions, partition 0.
+2026-11-21 17:27:10,622 | INFO | streaming.producer | Kafka producer flush completed successfully.
+2026-11-21 17:27:10,622 | INFO | ingestion.realtime.predictions | Published 124 prediction records to Kafka successfully.
+2026-11-21 17:27:10,622 | INFO | __main__ | Committed Kafka offset 6 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,623 | INFO | __main__ | Received prediction prediction-81013028-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,623 | INFO | __main__ | Starting alert collector.
+2026-11-21 17:27:10,624 | INFO | __main__ | Loaded prediction prediction-81013028-70072-170-Red into PostgreSQL.
+2026-11-21 17:27:10,626 | INFO | __main__ | Committed Kafka offset 7 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,627 | INFO | __main__ | Received prediction prediction-81013028-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,628 | INFO | __main__ | Loaded prediction prediction-81013028-70070-180-Red into PostgreSQL.
+2026-11-21 17:27:10,630 | INFO | __main__ | Committed Kafka offset 8 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,631 | INFO | __main__ | Received prediction prediction-81013028-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,633 | INFO | __main__ | Loaded prediction prediction-81013028-70068-190-Red into PostgreSQL.
+2026-11-21 17:27:10,635 | INFO | __main__ | Committed Kafka offset 9 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,636 | INFO | __main__ | Received prediction prediction-81013028-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,637 | INFO | __main__ | Loaded prediction prediction-81013028-70066-200-Red into PostgreSQL.
+2026-11-21 17:27:10,639 | INFO | __main__ | Committed Kafka offset 10 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,640 | INFO | __main__ | Received prediction prediction-81013028-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,641 | INFO | __main__ | Loaded prediction prediction-81013028-70064-210-Red into PostgreSQL.
+2026-11-21 17:27:10,643 | INFO | __main__ | Committed Kafka offset 11 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,643 | INFO | __main__ | Received prediction prediction-81013028-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,645 | INFO | __main__ | Loaded prediction prediction-81013028-70061-220-Red into PostgreSQL.
+2026-11-21 17:27:10,647 | INFO | __main__ | Committed Kafka offset 12 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,647 | INFO | __main__ | Received prediction prediction-81013027-70082-120-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,648 | INFO | __main__ | Loaded prediction prediction-81013027-70082-120-Red into PostgreSQL.
+2026-11-21 17:27:10,651 | INFO | __main__ | Committed Kafka offset 13 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,651 | INFO | __main__ | Received prediction prediction-81013027-70080-130-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,652 | INFO | __main__ | Loaded prediction prediction-81013027-70080-130-Red into PostgreSQL.
+2026-11-21 17:27:10,654 | INFO | __main__ | Committed Kafka offset 14 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,654 | INFO | __main__ | Received prediction prediction-81013027-70078-140-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,655 | INFO | __main__ | Loaded prediction prediction-81013027-70078-140-Red into PostgreSQL.
+2026-11-21 17:27:10,657 | INFO | __main__ | Committed Kafka offset 15 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,658 | INFO | __main__ | Received prediction prediction-81013027-70076-150-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,659 | INFO | __main__ | Loaded prediction prediction-81013027-70076-150-Red into PostgreSQL.
+2026-11-21 17:27:10,661 | INFO | __main__ | Committed Kafka offset 16 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,661 | INFO | __main__ | Received prediction prediction-81013027-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,662 | INFO | __main__ | Loaded prediction prediction-81013027-70074-160-Red into PostgreSQL.
+2026-11-21 17:27:10,664 | INFO | __main__ | Committed Kafka offset 17 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,664 | INFO | __main__ | Received prediction prediction-81013027-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,665 | INFO | __main__ | Loaded prediction prediction-81013027-70072-170-Red into PostgreSQL.
+2026-11-21 17:27:10,667 | INFO | __main__ | Committed Kafka offset 18 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,667 | INFO | __main__ | Received prediction prediction-81013027-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,668 | INFO | __main__ | Loaded prediction prediction-81013027-70070-180-Red into PostgreSQL.
+2026-11-21 17:27:10,671 | INFO | __main__ | Committed Kafka offset 19 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,671 | INFO | __main__ | Received prediction prediction-81013027-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,672 | INFO | __main__ | Loaded prediction prediction-81013027-70068-190-Red into PostgreSQL.
+2026-11-21 17:27:10,674 | INFO | __main__ | Committed Kafka offset 20 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,674 | INFO | __main__ | Received prediction prediction-81013027-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,676 | INFO | __main__ | Loaded prediction prediction-81013027-70066-200-Red into PostgreSQL.
+2026-11-21 17:27:10,678 | INFO | __main__ | Committed Kafka offset 21 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,678 | INFO | __main__ | Received prediction prediction-81013027-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,679 | INFO | __main__ | Loaded prediction prediction-81013027-70064-210-Red into PostgreSQL.
+2026-11-21 17:27:10,682 | INFO | __main__ | Committed Kafka offset 22 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,682 | INFO | __main__ | Received prediction prediction-81013027-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,683 | INFO | __main__ | Loaded prediction prediction-81013027-70061-220-Red into PostgreSQL.
+2026-11-21 17:27:10,685 | INFO | __main__ | Committed Kafka offset 23 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,685 | INFO | __main__ | Received prediction prediction-81012896-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,686 | INFO | __main__ | Loaded prediction prediction-81012896-70061-1-Red into PostgreSQL.
+2026-11-21 17:27:10,688 | INFO | __main__ | Committed Kafka offset 24 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,688 | INFO | __main__ | Received prediction prediction-81012896-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,689 | INFO | __main__ | Loaded prediction prediction-81012896-70063-10-Red into PostgreSQL.
+2026-11-21 17:27:10,691 | INFO | __main__ | Committed Kafka offset 25 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,691 | INFO | __main__ | Received prediction prediction-81012896-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,692 | INFO | __main__ | Loaded prediction prediction-81012896-70065-20-Red into PostgreSQL.
+2026-11-21 17:27:10,694 | INFO | __main__ | Committed Kafka offset 26 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,695 | INFO | __main__ | Received prediction prediction-81012896-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,696 | INFO | __main__ | Loaded prediction prediction-81012896-70067-30-Red into PostgreSQL.
+2026-11-21 17:27:10,698 | INFO | __main__ | Committed Kafka offset 27 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,698 | INFO | __main__ | Received prediction prediction-81012896-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,699 | INFO | __main__ | Loaded prediction prediction-81012896-70069-40-Red into PostgreSQL.
+2026-11-21 17:27:10,702 | INFO | __main__ | Committed Kafka offset 28 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,702 | INFO | __main__ | Received prediction prediction-81012896-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,703 | INFO | __main__ | Loaded prediction prediction-81012896-70071-50-Red into PostgreSQL.
+2026-11-21 17:27:10,705 | INFO | __main__ | Committed Kafka offset 29 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,705 | INFO | __main__ | Received prediction prediction-81012896-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,706 | INFO | __main__ | Loaded prediction prediction-81012896-70073-60-Red into PostgreSQL.
+2026-11-21 17:27:10,708 | INFO | __main__ | Committed Kafka offset 30 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,709 | INFO | __main__ | Received prediction prediction-81012896-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,710 | INFO | __main__ | Loaded prediction prediction-81012896-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,712 | INFO | __main__ | Committed Kafka offset 31 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,712 | INFO | __main__ | Received prediction prediction-81012896-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,713 | INFO | __main__ | Loaded prediction prediction-81012896-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,716 | INFO | __main__ | Committed Kafka offset 32 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,716 | INFO | __main__ | Received prediction prediction-81012896-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,717 | INFO | __main__ | Loaded prediction prediction-81012896-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,719 | INFO | __main__ | Committed Kafka offset 33 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,719 | INFO | __main__ | Received prediction prediction-81012896-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,721 | INFO | __main__ | Loaded prediction prediction-81012896-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:10,723 | INFO | __main__ | Committed Kafka offset 34 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,724 | INFO | __main__ | Received prediction prediction-81012895-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,724 | INFO | __main__ | Loaded prediction prediction-81012895-70061-1-Red into PostgreSQL.
+2026-11-21 17:27:10,727 | INFO | __main__ | Committed Kafka offset 35 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,727 | INFO | __main__ | Received prediction prediction-81012895-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,728 | INFO | __main__ | Loaded prediction prediction-81012895-70063-10-Red into PostgreSQL.
+2026-11-21 17:27:10,730 | INFO | __main__ | Committed Kafka offset 36 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,731 | INFO | __main__ | Received prediction prediction-81012895-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,732 | INFO | __main__ | Loaded prediction prediction-81012895-70065-20-Red into PostgreSQL.
+2026-11-21 17:27:10,734 | INFO | __main__ | Committed Kafka offset 37 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,734 | INFO | __main__ | Received prediction prediction-81012895-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,736 | INFO | __main__ | Loaded prediction prediction-81012895-70067-30-Red into PostgreSQL.
+2026-11-21 17:27:10,738 | INFO | __main__ | Committed Kafka offset 38 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,738 | INFO | __main__ | Received prediction prediction-81012895-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,739 | INFO | __main__ | Loaded prediction prediction-81012895-70069-40-Red into PostgreSQL.
+2026-11-21 17:27:10,741 | INFO | __main__ | Committed Kafka offset 39 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,742 | INFO | __main__ | Received prediction prediction-81012895-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,743 | INFO | __main__ | Loaded prediction prediction-81012895-70071-50-Red into PostgreSQL.
+2026-11-21 17:27:10,745 | INFO | __main__ | Committed Kafka offset 40 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,745 | INFO | __main__ | Received prediction prediction-81012895-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,746 | INFO | __main__ | Loaded prediction prediction-81012895-70073-60-Red into PostgreSQL.
+2026-11-21 17:27:10,748 | INFO | __main__ | Committed Kafka offset 41 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,748 | INFO | __main__ | Received prediction prediction-81012895-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,749 | INFO | __main__ | Loaded prediction prediction-81012895-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,751 | INFO | __main__ | Committed Kafka offset 42 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,751 | INFO | __main__ | Received prediction prediction-81012895-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,752 | INFO | __main__ | Loaded prediction prediction-81012895-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,754 | INFO | __main__ | Committed Kafka offset 43 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,755 | INFO | __main__ | Received prediction prediction-81012895-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,756 | INFO | __main__ | Loaded prediction prediction-81012895-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,758 | INFO | __main__ | Committed Kafka offset 44 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,758 | INFO | __main__ | Received prediction prediction-81012895-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,759 | INFO | __main__ | Loaded prediction prediction-81012895-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:10,761 | INFO | __main__ | Committed Kafka offset 45 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,761 | INFO | __main__ | Received prediction prediction-81012670-70094-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,763 | INFO | __main__ | Loaded prediction prediction-81012670-70094-50-Red into PostgreSQL.
+2026-11-21 17:27:10,765 | INFO | __main__ | Committed Kafka offset 46 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,765 | INFO | __main__ | Received prediction prediction-81012669-70094-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,766 | INFO | __main__ | Loaded prediction prediction-81012669-70094-50-Red into PostgreSQL.
+2026-11-21 17:27:10,769 | INFO | __main__ | Committed Kafka offset 47 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,769 | INFO | __main__ | Received prediction prediction-81012668-70094-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,770 | INFO | __main__ | Loaded prediction prediction-81012668-70094-50-Red into PostgreSQL.
+2026-11-21 17:27:10,772 | INFO | __main__ | Committed Kafka offset 48 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,772 | INFO | __main__ | Received prediction prediction-81012573-70097-180-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,774 | INFO | __main__ | Loaded prediction prediction-81012573-70097-180-Red into PostgreSQL.
+2026-11-21 17:27:10,776 | INFO | __main__ | Committed Kafka offset 49 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,776 | INFO | __main__ | Received prediction prediction-81012573-70099-190-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,777 | INFO | __main__ | Loaded prediction prediction-81012573-70099-190-Red into PostgreSQL.
+2026-11-21 17:27:10,779 | INFO | __main__ | Committed Kafka offset 50 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,779 | INFO | __main__ | Received prediction prediction-81012573-70101-200-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,780 | INFO | __main__ | Loaded prediction prediction-81012573-70101-200-Red into PostgreSQL.
+2026-11-21 17:27:10,782 | INFO | __main__ | Committed Kafka offset 51 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,782 | INFO | __main__ | Received prediction prediction-81012573-70103-210-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,783 | INFO | __main__ | Loaded prediction prediction-81012573-70103-210-Red into PostgreSQL.
+2026-11-21 17:27:10,785 | INFO | __main__ | Committed Kafka offset 52 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,786 | INFO | __main__ | Received prediction prediction-81012573-70105-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,786 | INFO | __main__ | Loaded prediction prediction-81012573-70105-220-Red into PostgreSQL.
+2026-11-21 17:27:10,789 | INFO | __main__ | Committed Kafka offset 53 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,789 | INFO | __main__ | Received prediction prediction-81012478-70105-1-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,790 | INFO | __main__ | Loaded prediction prediction-81012478-70105-1-Red into PostgreSQL.
+2026-11-21 17:27:10,792 | INFO | __main__ | Committed Kafka offset 54 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,792 | INFO | __main__ | Received prediction prediction-81012478-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,793 | INFO | __main__ | Loaded prediction prediction-81012478-70104-10-Red into PostgreSQL.
+2026-11-21 17:27:10,794 | INFO | __main__ | Committed Kafka offset 55 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,794 | INFO | __main__ | Received prediction prediction-81012478-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,795 | INFO | __main__ | Loaded prediction prediction-81012478-70102-20-Red into PostgreSQL.
+2026-11-21 17:27:10,797 | INFO | __main__ | Committed Kafka offset 56 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,797 | INFO | __main__ | Received prediction prediction-81012478-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,798 | INFO | __main__ | Loaded prediction prediction-81012478-70100-30-Red into PostgreSQL.
+2026-11-21 17:27:10,799 | INFO | __main__ | Committed Kafka offset 57 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,800 | INFO | __main__ | Received prediction prediction-81012478-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,802 | INFO | __main__ | Loaded prediction prediction-81012478-70098-40-Red into PostgreSQL.
+2026-11-21 17:27:10,804 | INFO | __main__ | Committed Kafka offset 58 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,804 | INFO | __main__ | Received prediction prediction-ADDED-1585096233-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,805 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096233-70100-30-Red into PostgreSQL.
+2026-11-21 17:27:10,807 | INFO | __main__ | Committed Kafka offset 59 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,807 | INFO | __main__ | Received prediction prediction-ADDED-1585096248-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,808 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096248-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,810 | INFO | __main__ | Committed Kafka offset 60 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,810 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,812 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70074-160-Red into PostgreSQL.
+2026-11-21 17:27:10,814 | INFO | __main__ | Committed Kafka offset 61 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,814 | INFO | __main__ | Received prediction prediction-ADDED-1585096265-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,815 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096265-70068-190-Red into PostgreSQL.
+2026-11-21 17:27:10,817 | INFO | __main__ | Committed Kafka offset 62 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,817 | INFO | __main__ | Received prediction prediction-ADDED-1585096257-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,818 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096257-70073-60-Red into PostgreSQL.
+2026-11-21 17:27:10,820 | INFO | __main__ | Committed Kafka offset 63 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,821 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,821 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70067-30-Red into PostgreSQL.
+2026-11-21 17:27:10,823 | INFO | __main__ | Committed Kafka offset 64 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,824 | INFO | __main__ | Received prediction prediction-ADDED-1585096251-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,824 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096251-70104-10-Red into PostgreSQL.
+2026-11-21 17:27:10,827 | INFO | __main__ | Committed Kafka offset 65 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,827 | INFO | __main__ | Received prediction prediction-81012761-70087-140-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,828 | INFO | __main__ | Loaded prediction prediction-81012761-70087-140-Red into PostgreSQL.
+2026-11-21 17:27:10,830 | INFO | __main__ | Committed Kafka offset 66 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,830 | INFO | __main__ | Received prediction prediction-ADDED-1585096233-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,831 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096233-70098-40-Red into PostgreSQL.
+2026-11-21 17:27:10,833 | INFO | __main__ | Committed Kafka offset 67 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,834 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,835 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70072-170-Red into PostgreSQL.
+2026-11-21 17:27:10,837 | INFO | __main__ | Committed Kafka offset 68 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,837 | INFO | __main__ | Received prediction prediction-ADDED-1585096248-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,838 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096248-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,840 | INFO | __main__ | Committed Kafka offset 69 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,840 | INFO | __main__ | Received prediction prediction-ADDED-1585096271-70105-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,841 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096271-70105-220-Red into PostgreSQL.
+2026-11-21 17:27:10,844 | INFO | __main__ | Committed Kafka offset 70 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,844 | INFO | __main__ | Received prediction prediction-ADDED-1585096265-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,845 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096265-70066-200-Red into PostgreSQL.
+2026-11-21 17:27:10,847 | INFO | __main__ | Committed Kafka offset 71 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,847 | INFO | __main__ | Received prediction prediction-81012668-70092-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,848 | INFO | __main__ | Loaded prediction prediction-81012668-70092-60-Red into PostgreSQL.
+2026-11-21 17:27:10,851 | INFO | __main__ | Committed Kafka offset 72 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,851 | INFO | __main__ | Received prediction prediction-ADDED-1585096257-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,852 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096257-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,854 | INFO | __main__ | Committed Kafka offset 73 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,854 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,855 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70063-10-Red into PostgreSQL.
+2026-11-21 17:27:10,857 | INFO | __main__ | Committed Kafka offset 74 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,857 | INFO | __main__ | Received prediction prediction-ADDED-1585096251-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,858 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096251-70102-20-Red into PostgreSQL.
+2026-11-21 17:27:10,860 | INFO | __main__ | Committed Kafka offset 75 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,861 | INFO | __main__ | Received prediction prediction-ADDED-1585096248-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,862 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096248-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,864 | INFO | __main__ | Committed Kafka offset 76 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,864 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,865 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70070-180-Red into PostgreSQL.
+2026-11-21 17:27:10,867 | INFO | __main__ | Committed Kafka offset 77 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,867 | INFO | __main__ | Received prediction prediction-81012668-70090-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,868 | INFO | __main__ | Loaded prediction prediction-81012668-70090-70-Red into PostgreSQL.
+2026-11-21 17:27:10,871 | INFO | __main__ | Committed Kafka offset 78 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,871 | INFO | __main__ | Received prediction prediction-81012761-70089-150-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,872 | INFO | __main__ | Loaded prediction prediction-81012761-70089-150-Red into PostgreSQL.
+2026-11-21 17:27:10,874 | INFO | __main__ | Committed Kafka offset 79 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,874 | INFO | __main__ | Received prediction prediction-ADDED-1585096265-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,875 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096265-70064-210-Red into PostgreSQL.
+2026-11-21 17:27:10,877 | INFO | __main__ | Committed Kafka offset 80 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,878 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,879 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70065-20-Red into PostgreSQL.
+2026-11-21 17:27:10,881 | INFO | __main__ | Committed Kafka offset 81 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,881 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,882 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70069-40-Red into PostgreSQL.
+2026-11-21 17:27:10,884 | INFO | __main__ | Committed Kafka offset 82 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,885 | INFO | __main__ | Received prediction prediction-ADDED-1585096251-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,886 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096251-70100-30-Red into PostgreSQL.
+2026-11-21 17:27:10,888 | INFO | __main__ | Committed Kafka offset 83 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,888 | INFO | __main__ | Received prediction prediction-81012761-70091-160-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,888 | INFO | __main__ | Loaded prediction prediction-81012761-70091-160-Red into PostgreSQL.
+2026-11-21 17:27:10,891 | INFO | __main__ | Committed Kafka offset 84 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,891 | INFO | __main__ | Received prediction prediction-ADDED-1585096257-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,892 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096257-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,895 | INFO | __main__ | Committed Kafka offset 85 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,895 | INFO | __main__ | Received prediction prediction-81012668-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,896 | INFO | __main__ | Loaded prediction prediction-81012668-70088-80-Red into PostgreSQL.
+2026-11-21 17:27:10,898 | INFO | __main__ | Committed Kafka offset 86 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,898 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,899 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70067-30-Red into PostgreSQL.
+2026-11-21 17:27:10,902 | INFO | __main__ | Committed Kafka offset 87 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,902 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,903 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70068-190-Red into PostgreSQL.
+2026-11-21 17:27:10,905 | INFO | __main__ | Committed Kafka offset 88 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,905 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,905 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70071-50-Red into PostgreSQL.
+2026-11-21 17:27:10,908 | INFO | __main__ | Committed Kafka offset 89 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,908 | INFO | __main__ | Received prediction prediction-ADDED-1585096251-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,909 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096251-70098-40-Red into PostgreSQL.
+2026-11-21 17:27:10,911 | INFO | __main__ | Committed Kafka offset 90 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,911 | INFO | __main__ | Received prediction prediction-ADDED-1585096265-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,912 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096265-70061-220-Red into PostgreSQL.
+2026-11-21 17:27:10,914 | INFO | __main__ | Committed Kafka offset 91 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,914 | INFO | __main__ | Received prediction prediction-ADDED-1585096257-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,915 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096257-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,917 | INFO | __main__ | Committed Kafka offset 92 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,918 | INFO | __main__ | Received prediction prediction-81012761-70093-170-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,918 | INFO | __main__ | Loaded prediction prediction-81012761-70093-170-Red into PostgreSQL.
+2026-11-21 17:27:10,920 | INFO | __main__ | Committed Kafka offset 93 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,920 | INFO | __main__ | Received prediction prediction-ADDED-1585096248-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,921 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096248-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:10,924 | INFO | __main__ | Committed Kafka offset 94 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,924 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,925 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70073-60-Red into PostgreSQL.
+2026-11-21 17:27:10,927 | INFO | __main__ | Committed Kafka offset 95 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,927 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,928 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70066-200-Red into PostgreSQL.
+2026-11-21 17:27:10,930 | INFO | __main__ | Committed Kafka offset 96 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,930 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,931 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70069-40-Red into PostgreSQL.
+2026-11-21 17:27:10,933 | INFO | __main__ | Committed Kafka offset 97 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,933 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,935 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,937 | INFO | __main__ | Committed Kafka offset 98 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,937 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,938 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70064-210-Red into PostgreSQL.
+2026-11-21 17:27:10,940 | INFO | __main__ | Committed Kafka offset 99 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,940 | INFO | __main__ | Received prediction prediction-81012668-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,941 | INFO | __main__ | Loaded prediction prediction-81012668-70086-90-Red into PostgreSQL.
+2026-11-21 17:27:10,944 | INFO | __main__ | Committed Kafka offset 100 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,944 | INFO | __main__ | Received prediction prediction-ADDED-1585096272-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,945 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096272-70104-10-Red into PostgreSQL.
+2026-11-21 17:27:10,947 | INFO | __main__ | Committed Kafka offset 101 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,947 | INFO | __main__ | Received prediction prediction-ADDED-1585096257-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,948 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096257-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:10,949 | INFO | __main__ | Committed Kafka offset 102 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,950 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,950 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70071-50-Red into PostgreSQL.
+2026-11-21 17:27:10,953 | INFO | __main__ | Committed Kafka offset 103 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,953 | INFO | __main__ | Received prediction prediction-81012669-70092-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,954 | INFO | __main__ | Loaded prediction prediction-81012669-70092-60-Red into PostgreSQL.
+2026-11-21 17:27:10,956 | INFO | __main__ | Committed Kafka offset 104 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,956 | INFO | __main__ | Received prediction prediction-ADDED-1585096274-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,957 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096274-70061-220-Red into PostgreSQL.
+2026-11-21 17:27:10,959 | INFO | __main__ | Committed Kafka offset 105 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,959 | INFO | __main__ | Received prediction prediction-ADDED-1585096272-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,960 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096272-70102-20-Red into PostgreSQL.
+2026-11-21 17:27:10,963 | INFO | __main__ | Committed Kafka offset 106 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,963 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,964 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,966 | INFO | __main__ | Committed Kafka offset 107 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,966 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,967 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70073-60-Red into PostgreSQL.
+2026-11-21 17:27:10,969 | INFO | __main__ | Committed Kafka offset 108 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,969 | INFO | __main__ | Received prediction prediction-81012669-70090-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,970 | INFO | __main__ | Loaded prediction prediction-81012669-70090-70-Red into PostgreSQL.
+2026-11-21 17:27:10,972 | INFO | __main__ | Committed Kafka offset 109 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,973 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,974 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,976 | INFO | __main__ | Committed Kafka offset 110 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,976 | INFO | __main__ | Received prediction prediction-ADDED-1585096272-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,977 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096272-70100-30-Red into PostgreSQL.
+2026-11-21 17:27:10,979 | INFO | __main__ | Committed Kafka offset 111 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,979 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,980 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70075-70-Red into PostgreSQL.
+2026-11-21 17:27:10,982 | INFO | __main__ | Committed Kafka offset 112 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,982 | INFO | __main__ | Received prediction prediction-81012669-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,983 | INFO | __main__ | Loaded prediction prediction-81012669-70088-80-Red into PostgreSQL.
+2026-11-21 17:27:10,985 | INFO | __main__ | Committed Kafka offset 113 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,985 | INFO | __main__ | Received prediction prediction-ADDED-1585096272-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,986 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096272-70098-40-Red into PostgreSQL.
+2026-11-21 17:27:10,988 | INFO | __main__ | Committed Kafka offset 114 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,988 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,989 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70077-80-Red into PostgreSQL.
+2026-11-21 17:27:10,991 | INFO | __main__ | Committed Kafka offset 115 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,991 | INFO | __main__ | Received prediction prediction-ADDED-1585096278-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,992 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096278-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:10,994 | INFO | __main__ | Committed Kafka offset 116 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,994 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,995 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70079-90-Red into PostgreSQL.
+2026-11-21 17:27:10,997 | INFO | __main__ | Committed Kafka offset 117 for topic mbta-predictions partition 0.
+2026-11-21 17:27:10,997 | INFO | __main__ | Received prediction prediction-81012669-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:10,998 | INFO | __main__ | Loaded prediction prediction-81012669-70086-90-Red into PostgreSQL.
+2026-11-21 17:27:11,001 | INFO | __main__ | Committed Kafka offset 118 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,002 | INFO | __main__ | Received prediction prediction-81012670-70092-60-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:11,002 | INFO | __main__ | Loaded prediction prediction-81012670-70092-60-Red into PostgreSQL.
+2026-11-21 17:27:11,004 | INFO | __main__ | Committed Kafka offset 119 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,005 | INFO | __main__ | Received prediction prediction-81012670-70090-70-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:11,005 | INFO | __main__ | Loaded prediction prediction-81012670-70090-70-Red into PostgreSQL.
+2026-11-21 17:27:11,007 | INFO | __main__ | Committed Kafka offset 120 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,008 | INFO | __main__ | Received prediction prediction-ADDED-1585096284-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:11,008 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096284-70081-100-Red into PostgreSQL.
+2026-11-21 17:27:11,010 | INFO | __main__ | Committed Kafka offset 121 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,010 | INFO | __main__ | Received prediction prediction-81012670-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:11,011 | INFO | __main__ | Loaded prediction prediction-81012670-70088-80-Red into PostgreSQL.
+2026-11-21 17:27:11,013 | INFO | __main__ | Committed Kafka offset 122 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,013 | INFO | __main__ | Received prediction prediction-81012670-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 17:27:11,014 | INFO | __main__ | Loaded prediction prediction-81012670-70086-90-Red into PostgreSQL.
+2026-11-21 17:27:11,016 | INFO | __main__ | Committed Kafka offset 123 for topic mbta-predictions partition 0.
+2026-11-21 17:27:11,027 | INFO | ingestion.realtime.alerts | Alert API request successful.
+2026-11-21 17:27:11,028 | INFO | ingestion.realtime.alerts | Alert API returned 3 records.
+2026-11-21 17:27:11,029 | INFO | ingestion.realtime.alerts | Alert snapshot saved: C:\Users\kahnm\PycharmProjects\cis260-capstone-transit-analytics-platform\data\raw\alerts\alerts_2026-11-21_17-27-11.json
+2026-11-21 17:27:11,029 | INFO | ingestion.realtime.alerts | Publishing 3 alert records to Kafka.
+2026-11-21 17:27:11,029 | INFO | streaming.producer | Sending alert 1037418 to Kafka topic mbta-alerts.
+2026-11-21 17:27:11,029 | INFO | streaming.producer | Sending alert 1039759 to Kafka topic mbta-alerts.
+2026-11-21 17:27:11,030 | INFO | streaming.producer | Sending alert 1032947 to Kafka topic mbta-alerts.
+2026-11-21 17:27:11,030 | INFO | streaming.producer | Flushing remaining Kafka messages.
+2026-11-21 17:27:11,079 | INFO | streaming.producer | Kafka message delivered to topic mbta-alerts, partition 0.
+2026-11-21 17:27:11,079 | INFO | streaming.producer | Kafka message delivered to topic mbta-alerts, partition 0.
+2026-11-21 17:27:11,079 | INFO | streaming.producer | Kafka message delivered to topic mbta-alerts, partition 0.
+2026-11-21 17:27:11,079 | INFO | streaming.producer | Kafka producer flush completed successfully.
+2026-11-21 17:27:11,079 | INFO | __main__ | Received alert 1037418 from Kafka topic mbta-alerts.
+2026-11-21 17:27:11,079 | INFO | ingestion.realtime.alerts | Published 3 alert records to Kafka successfully.
+2026-11-21 17:27:11,081 | INFO | __main__ | ========== MBTA collection run finished ==========
+2026-11-21 17:27:11,082 | INFO | __main__ | Loaded alert 1037418 into PostgreSQL.
+2026-11-21 17:27:11,084 | INFO | __main__ | Committed Kafka offset 0 for topic mbta-alerts partition 0.
+2026-11-21 17:27:11,085 | INFO | __main__ | Received alert 1039759 from Kafka topic mbta-alerts.
+2026-11-21 17:27:11,087 | INFO | __main__ | Loaded alert 1039759 into PostgreSQL.
+2026-11-21 17:27:11,088 | INFO | __main__ | Committed Kafka offset 1 for topic mbta-alerts partition 0.
+2026-11-21 17:27:11,090 | INFO | __main__ | Received alert 1032947 from Kafka topic mbta-alerts.
+2026-11-21 17:27:11,091 | INFO | __main__ | Loaded alert 1032947 into PostgreSQL.
+2026-11-21 17:27:11,093 | INFO | __main__ | Committed Kafka offset 2 for topic mbta-alerts partition 0.
+2026-11-21 18:13:24,541 | INFO | __main__ | Received vehicle R-548CC844 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,545 | INFO | __main__ | Loaded vehicle R-548CC844 into PostgreSQL.
+2026-11-21 18:13:24,551 | INFO | __main__ | Committed Kafka offset 12 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,552 | INFO | __main__ | Received vehicle R-548CC842 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,553 | INFO | __main__ | Loaded vehicle R-548CC842 into PostgreSQL.
+2026-11-21 18:13:24,555 | INFO | __main__ | Committed Kafka offset 13 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,555 | INFO | __main__ | Received vehicle R-548CC841 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,557 | INFO | __main__ | Loaded vehicle R-548CC841 into PostgreSQL.
+2026-11-21 18:13:24,559 | INFO | __main__ | Committed Kafka offset 14 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,559 | INFO | __main__ | Received vehicle R-548CC698 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,560 | INFO | __main__ | Loaded vehicle R-548CC698 into PostgreSQL.
+2026-11-21 18:13:24,562 | INFO | __main__ | Committed Kafka offset 15 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,562 | INFO | __main__ | Received vehicle R-548CC20B from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,563 | INFO | __main__ | Loaded vehicle R-548CC20B into PostgreSQL.
+2026-11-21 18:13:24,564 | INFO | __main__ | Committed Kafka offset 16 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,564 | INFO | __main__ | Received vehicle R-548CBFE9 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,566 | INFO | __main__ | Loaded vehicle R-548CBFE9 into PostgreSQL.
+2026-11-21 18:13:24,568 | INFO | __main__ | Committed Kafka offset 17 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,568 | INFO | __main__ | Received vehicle R-548CBDDC from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,569 | INFO | __main__ | Loaded vehicle R-548CBDDC into PostgreSQL.
+2026-11-21 18:13:24,571 | INFO | __main__ | Committed Kafka offset 18 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,571 | INFO | __main__ | Received vehicle R-548CBDD5 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,572 | INFO | __main__ | Loaded vehicle R-548CBDD5 into PostgreSQL.
+2026-11-21 18:13:24,574 | INFO | __main__ | Committed Kafka offset 19 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,574 | INFO | __main__ | Received vehicle R-548CBDCB from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,575 | INFO | __main__ | Loaded vehicle R-548CBDCB into PostgreSQL.
+2026-11-21 18:13:24,576 | INFO | __main__ | Committed Kafka offset 20 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,577 | INFO | __main__ | Received vehicle R-548CBDCA from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,578 | INFO | __main__ | Loaded vehicle R-548CBDCA into PostgreSQL.
+2026-11-21 18:13:24,580 | INFO | __main__ | Committed Kafka offset 21 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,580 | INFO | __main__ | Received vehicle R-548CB8D3 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,581 | INFO | __main__ | Loaded vehicle R-548CB8D3 into PostgreSQL.
+2026-11-21 18:13:24,582 | INFO | __main__ | Committed Kafka offset 22 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,583 | INFO | __main__ | Received vehicle R-548CB895 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,583 | INFO | __main__ | Loaded vehicle R-548CB895 into PostgreSQL.
+2026-11-21 18:13:24,585 | INFO | __main__ | Committed Kafka offset 23 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,585 | INFO | __main__ | Received vehicle R-548CABD0 from Kafka topic mbta-vehicles.
+2026-11-21 18:13:24,586 | INFO | __main__ | Loaded vehicle R-548CABD0 into PostgreSQL.
+2026-11-21 18:13:24,588 | INFO | __main__ | Committed Kafka offset 24 for topic mbta-vehicles partition 0.
+2026-11-21 18:13:24,727 | INFO | __main__ | Received prediction prediction-ADDED-1585096359-70083-110-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,730 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096359-70083-110-Red into PostgreSQL.
+2026-11-21 18:13:24,734 | INFO | __main__ | Committed Kafka offset 124 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,734 | INFO | __main__ | Received prediction prediction-ADDED-1585096350-70105-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,736 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096350-70105-1-Red into PostgreSQL.
+2026-11-21 18:13:24,739 | INFO | __main__ | Committed Kafka offset 125 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,739 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,743 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,747 | INFO | __main__ | Committed Kafka offset 126 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,748 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,749 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,752 | INFO | __main__ | Committed Kafka offset 127 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,753 | INFO | __main__ | Received prediction prediction-ADDED-1585096332-Braintree-01-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,755 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096332-Braintree-01-1-Red into PostgreSQL.
+2026-11-21 18:13:24,758 | INFO | __main__ | Committed Kafka offset 128 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,759 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,762 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,765 | INFO | __main__ | Committed Kafka offset 129 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,766 | INFO | __main__ | Received prediction prediction-81013033-70082-120-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,768 | INFO | __main__ | Loaded prediction prediction-81013033-70082-120-Red into PostgreSQL.
+2026-11-21 18:13:24,771 | INFO | __main__ | Committed Kafka offset 130 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,771 | INFO | __main__ | Received prediction prediction-81013033-70080-130-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,773 | INFO | __main__ | Loaded prediction prediction-81013033-70080-130-Red into PostgreSQL.
+2026-11-21 18:13:24,776 | INFO | __main__ | Committed Kafka offset 131 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,776 | INFO | __main__ | Received prediction prediction-81013033-70078-140-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,779 | INFO | __main__ | Loaded prediction prediction-81013033-70078-140-Red into PostgreSQL.
+2026-11-21 18:13:24,781 | INFO | __main__ | Committed Kafka offset 132 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,782 | INFO | __main__ | Received prediction prediction-81013033-70076-150-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,783 | INFO | __main__ | Loaded prediction prediction-81013033-70076-150-Red into PostgreSQL.
+2026-11-21 18:13:24,786 | INFO | __main__ | Committed Kafka offset 133 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,786 | INFO | __main__ | Received prediction prediction-81013033-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,787 | INFO | __main__ | Loaded prediction prediction-81013033-70074-160-Red into PostgreSQL.
+2026-11-21 18:13:24,790 | INFO | __main__ | Committed Kafka offset 134 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,790 | INFO | __main__ | Received prediction prediction-81013033-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,791 | INFO | __main__ | Loaded prediction prediction-81013033-70072-170-Red into PostgreSQL.
+2026-11-21 18:13:24,794 | INFO | __main__ | Committed Kafka offset 135 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,794 | INFO | __main__ | Received prediction prediction-81013033-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,795 | INFO | __main__ | Loaded prediction prediction-81013033-70070-180-Red into PostgreSQL.
+2026-11-21 18:13:24,798 | INFO | __main__ | Committed Kafka offset 136 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,798 | INFO | __main__ | Received prediction prediction-81013033-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,799 | INFO | __main__ | Loaded prediction prediction-81013033-70068-190-Red into PostgreSQL.
+2026-11-21 18:13:24,801 | INFO | __main__ | Committed Kafka offset 137 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,802 | INFO | __main__ | Received prediction prediction-81013033-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,803 | INFO | __main__ | Loaded prediction prediction-81013033-70066-200-Red into PostgreSQL.
+2026-11-21 18:13:24,804 | INFO | __main__ | Committed Kafka offset 138 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,804 | INFO | __main__ | Received prediction prediction-81013033-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,806 | INFO | __main__ | Loaded prediction prediction-81013033-70064-210-Red into PostgreSQL.
+2026-11-21 18:13:24,807 | INFO | __main__ | Committed Kafka offset 139 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,808 | INFO | __main__ | Received prediction prediction-81013033-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,809 | INFO | __main__ | Loaded prediction prediction-81013033-70061-220-Red into PostgreSQL.
+2026-11-21 18:13:24,810 | INFO | __main__ | Committed Kafka offset 140 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,810 | INFO | __main__ | Received prediction prediction-81013032-70082-120-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,812 | INFO | __main__ | Loaded prediction prediction-81013032-70082-120-Red into PostgreSQL.
+2026-11-21 18:13:24,814 | INFO | __main__ | Committed Kafka offset 141 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,814 | INFO | __main__ | Received prediction prediction-81013032-70080-130-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,815 | INFO | __main__ | Loaded prediction prediction-81013032-70080-130-Red into PostgreSQL.
+2026-11-21 18:13:24,817 | INFO | __main__ | Committed Kafka offset 142 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,817 | INFO | __main__ | Received prediction prediction-81013032-70078-140-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,818 | INFO | __main__ | Loaded prediction prediction-81013032-70078-140-Red into PostgreSQL.
+2026-11-21 18:13:24,820 | INFO | __main__ | Committed Kafka offset 143 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,820 | INFO | __main__ | Received prediction prediction-81013032-70076-150-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,821 | INFO | __main__ | Loaded prediction prediction-81013032-70076-150-Red into PostgreSQL.
+2026-11-21 18:13:24,823 | INFO | __main__ | Committed Kafka offset 144 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,823 | INFO | __main__ | Received prediction prediction-81013032-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,824 | INFO | __main__ | Loaded prediction prediction-81013032-70074-160-Red into PostgreSQL.
+2026-11-21 18:13:24,825 | INFO | __main__ | Committed Kafka offset 145 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,825 | INFO | __main__ | Received prediction prediction-81013032-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,826 | INFO | __main__ | Loaded prediction prediction-81013032-70072-170-Red into PostgreSQL.
+2026-11-21 18:13:24,828 | INFO | __main__ | Committed Kafka offset 146 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,828 | INFO | __main__ | Received prediction prediction-81013032-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,828 | INFO | __main__ | Loaded prediction prediction-81013032-70070-180-Red into PostgreSQL.
+2026-11-21 18:13:24,830 | INFO | __main__ | Committed Kafka offset 147 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,830 | INFO | __main__ | Received prediction prediction-81013032-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,831 | INFO | __main__ | Loaded prediction prediction-81013032-70068-190-Red into PostgreSQL.
+2026-11-21 18:13:24,832 | INFO | __main__ | Committed Kafka offset 148 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,832 | INFO | __main__ | Received prediction prediction-81013032-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,833 | INFO | __main__ | Loaded prediction prediction-81013032-70066-200-Red into PostgreSQL.
+2026-11-21 18:13:24,835 | INFO | __main__ | Committed Kafka offset 149 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,835 | INFO | __main__ | Received prediction prediction-81013032-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,836 | INFO | __main__ | Loaded prediction prediction-81013032-70064-210-Red into PostgreSQL.
+2026-11-21 18:13:24,838 | INFO | __main__ | Committed Kafka offset 150 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,838 | INFO | __main__ | Received prediction prediction-81013032-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,839 | INFO | __main__ | Loaded prediction prediction-81013032-70061-220-Red into PostgreSQL.
+2026-11-21 18:13:24,840 | INFO | __main__ | Committed Kafka offset 151 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,840 | INFO | __main__ | Received prediction prediction-81012902-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,842 | INFO | __main__ | Loaded prediction prediction-81012902-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,844 | INFO | __main__ | Committed Kafka offset 152 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,844 | INFO | __main__ | Received prediction prediction-81012902-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,845 | INFO | __main__ | Loaded prediction prediction-81012902-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:24,846 | INFO | __main__ | Committed Kafka offset 153 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,847 | INFO | __main__ | Received prediction prediction-81012902-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,848 | INFO | __main__ | Loaded prediction prediction-81012902-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:24,849 | INFO | __main__ | Committed Kafka offset 154 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,850 | INFO | __main__ | Received prediction prediction-81012902-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,850 | INFO | __main__ | Loaded prediction prediction-81012902-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:24,852 | INFO | __main__ | Committed Kafka offset 155 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,852 | INFO | __main__ | Received prediction prediction-81012902-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,853 | INFO | __main__ | Loaded prediction prediction-81012902-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:24,855 | INFO | __main__ | Committed Kafka offset 156 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,855 | INFO | __main__ | Received prediction prediction-81012902-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,856 | INFO | __main__ | Loaded prediction prediction-81012902-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:24,858 | INFO | __main__ | Committed Kafka offset 157 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,858 | INFO | __main__ | Received prediction prediction-81012902-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,859 | INFO | __main__ | Loaded prediction prediction-81012902-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:24,861 | INFO | __main__ | Committed Kafka offset 158 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,861 | INFO | __main__ | Received prediction prediction-81012902-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,862 | INFO | __main__ | Loaded prediction prediction-81012902-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:24,864 | INFO | __main__ | Committed Kafka offset 159 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,864 | INFO | __main__ | Received prediction prediction-81012902-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,865 | INFO | __main__ | Loaded prediction prediction-81012902-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:24,866 | INFO | __main__ | Committed Kafka offset 160 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,867 | INFO | __main__ | Received prediction prediction-81012902-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,868 | INFO | __main__ | Loaded prediction prediction-81012902-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:24,869 | INFO | __main__ | Committed Kafka offset 161 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,870 | INFO | __main__ | Received prediction prediction-81012902-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,871 | INFO | __main__ | Loaded prediction prediction-81012902-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:24,873 | INFO | __main__ | Committed Kafka offset 162 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,873 | INFO | __main__ | Received prediction prediction-81012901-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,874 | INFO | __main__ | Loaded prediction prediction-81012901-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,876 | INFO | __main__ | Committed Kafka offset 163 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,876 | INFO | __main__ | Received prediction prediction-81012901-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,877 | INFO | __main__ | Loaded prediction prediction-81012901-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:24,879 | INFO | __main__ | Committed Kafka offset 164 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,880 | INFO | __main__ | Received prediction prediction-81012901-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,881 | INFO | __main__ | Loaded prediction prediction-81012901-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:24,882 | INFO | __main__ | Committed Kafka offset 165 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,883 | INFO | __main__ | Received prediction prediction-81012901-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,883 | INFO | __main__ | Loaded prediction prediction-81012901-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:24,885 | INFO | __main__ | Committed Kafka offset 166 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,885 | INFO | __main__ | Received prediction prediction-81012901-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,886 | INFO | __main__ | Loaded prediction prediction-81012901-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:24,888 | INFO | __main__ | Committed Kafka offset 167 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,888 | INFO | __main__ | Received prediction prediction-81012901-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,890 | INFO | __main__ | Loaded prediction prediction-81012901-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:24,892 | INFO | __main__ | Committed Kafka offset 168 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,892 | INFO | __main__ | Received prediction prediction-81012901-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,893 | INFO | __main__ | Loaded prediction prediction-81012901-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:24,895 | INFO | __main__ | Committed Kafka offset 169 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,895 | INFO | __main__ | Received prediction prediction-81012901-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,896 | INFO | __main__ | Loaded prediction prediction-81012901-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:24,898 | INFO | __main__ | Committed Kafka offset 170 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,898 | INFO | __main__ | Received prediction prediction-81012901-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,899 | INFO | __main__ | Loaded prediction prediction-81012901-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:24,901 | INFO | __main__ | Committed Kafka offset 171 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,902 | INFO | __main__ | Received prediction prediction-81012901-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,903 | INFO | __main__ | Loaded prediction prediction-81012901-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:24,905 | INFO | __main__ | Committed Kafka offset 172 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,905 | INFO | __main__ | Received prediction prediction-81012901-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,907 | INFO | __main__ | Loaded prediction prediction-81012901-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:24,909 | INFO | __main__ | Committed Kafka offset 173 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,909 | INFO | __main__ | Received prediction prediction-81012900-70061-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,910 | INFO | __main__ | Loaded prediction prediction-81012900-70061-1-Red into PostgreSQL.
+2026-11-21 18:13:24,913 | INFO | __main__ | Committed Kafka offset 174 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,913 | INFO | __main__ | Received prediction prediction-81012900-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,914 | INFO | __main__ | Loaded prediction prediction-81012900-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:24,916 | INFO | __main__ | Committed Kafka offset 175 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,916 | INFO | __main__ | Received prediction prediction-81012900-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,917 | INFO | __main__ | Loaded prediction prediction-81012900-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:24,919 | INFO | __main__ | Committed Kafka offset 176 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,920 | INFO | __main__ | Received prediction prediction-81012900-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,921 | INFO | __main__ | Loaded prediction prediction-81012900-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:24,923 | INFO | __main__ | Committed Kafka offset 177 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,923 | INFO | __main__ | Received prediction prediction-81012900-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,925 | INFO | __main__ | Loaded prediction prediction-81012900-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:24,927 | INFO | __main__ | Committed Kafka offset 178 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,927 | INFO | __main__ | Received prediction prediction-81012900-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,928 | INFO | __main__ | Loaded prediction prediction-81012900-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:24,930 | INFO | __main__ | Committed Kafka offset 179 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,931 | INFO | __main__ | Received prediction prediction-81012900-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,931 | INFO | __main__ | Loaded prediction prediction-81012900-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:24,934 | INFO | __main__ | Committed Kafka offset 180 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,935 | INFO | __main__ | Received prediction prediction-81012900-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,936 | INFO | __main__ | Loaded prediction prediction-81012900-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:24,939 | INFO | __main__ | Committed Kafka offset 181 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,939 | INFO | __main__ | Received prediction prediction-81012900-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,940 | INFO | __main__ | Loaded prediction prediction-81012900-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:24,942 | INFO | __main__ | Committed Kafka offset 182 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,942 | INFO | __main__ | Received prediction prediction-81012900-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,943 | INFO | __main__ | Loaded prediction prediction-81012900-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:24,946 | INFO | __main__ | Committed Kafka offset 183 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,946 | INFO | __main__ | Received prediction prediction-81012900-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,947 | INFO | __main__ | Loaded prediction prediction-81012900-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:24,949 | INFO | __main__ | Committed Kafka offset 184 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,950 | INFO | __main__ | Received prediction prediction-81012673-70094-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,951 | INFO | __main__ | Loaded prediction prediction-81012673-70094-50-Red into PostgreSQL.
+2026-11-21 18:13:24,953 | INFO | __main__ | Committed Kafka offset 185 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,953 | INFO | __main__ | Received prediction prediction-81012672-70094-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,954 | INFO | __main__ | Loaded prediction prediction-81012672-70094-50-Red into PostgreSQL.
+2026-11-21 18:13:24,956 | INFO | __main__ | Committed Kafka offset 186 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,957 | INFO | __main__ | Received prediction prediction-81012577-70097-180-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,958 | INFO | __main__ | Loaded prediction prediction-81012577-70097-180-Red into PostgreSQL.
+2026-11-21 18:13:24,959 | INFO | __main__ | Committed Kafka offset 187 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,960 | INFO | __main__ | Received prediction prediction-81012577-70099-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,961 | INFO | __main__ | Loaded prediction prediction-81012577-70099-190-Red into PostgreSQL.
+2026-11-21 18:13:24,963 | INFO | __main__ | Committed Kafka offset 188 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,964 | INFO | __main__ | Received prediction prediction-81012577-70101-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,965 | INFO | __main__ | Loaded prediction prediction-81012577-70101-200-Red into PostgreSQL.
+2026-11-21 18:13:24,968 | INFO | __main__ | Committed Kafka offset 189 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,968 | INFO | __main__ | Received prediction prediction-81012577-70103-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,970 | INFO | __main__ | Loaded prediction prediction-81012577-70103-210-Red into PostgreSQL.
+2026-11-21 18:13:24,972 | INFO | __main__ | Committed Kafka offset 190 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,972 | INFO | __main__ | Received prediction prediction-81012577-70105-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,974 | INFO | __main__ | Loaded prediction prediction-81012577-70105-220-Red into PostgreSQL.
+2026-11-21 18:13:24,976 | INFO | __main__ | Committed Kafka offset 191 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,976 | INFO | __main__ | Received prediction prediction-81012481-70105-1-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,978 | INFO | __main__ | Loaded prediction prediction-81012481-70105-1-Red into PostgreSQL.
+2026-11-21 18:13:24,980 | INFO | __main__ | Committed Kafka offset 192 for topic mbta-predictions partition 0.
+2026-11-21 18:13:24,980 | INFO | __main__ | Received prediction prediction-81012481-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:24,982 | INFO | __main__ | Loaded prediction prediction-81012481-70104-10-Red into PostgreSQL.
+2026-11-21 18:13:25,009 | INFO | __main__ | Committed Kafka offset 193 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,009 | INFO | __main__ | Received prediction prediction-81012481-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,011 | INFO | __main__ | Loaded prediction prediction-81012481-70102-20-Red into PostgreSQL.
+2026-11-21 18:13:25,012 | INFO | __main__ | Committed Kafka offset 194 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,013 | INFO | __main__ | Received prediction prediction-81012481-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,014 | INFO | __main__ | Loaded prediction prediction-81012481-70100-30-Red into PostgreSQL.
+2026-11-21 18:13:25,016 | INFO | __main__ | Committed Kafka offset 195 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,017 | INFO | __main__ | Received prediction prediction-81012481-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,018 | INFO | __main__ | Loaded prediction prediction-81012481-70098-40-Red into PostgreSQL.
+2026-11-21 18:13:25,021 | INFO | __main__ | Committed Kafka offset 196 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,021 | INFO | __main__ | Received prediction prediction-ADDED-1585096311-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,022 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096311-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,026 | INFO | __main__ | Committed Kafka offset 197 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,026 | INFO | __main__ | Received prediction prediction-81012764-70089-150-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,028 | INFO | __main__ | Loaded prediction prediction-81012764-70089-150-Red into PostgreSQL.
+2026-11-21 18:13:25,031 | INFO | __main__ | Committed Kafka offset 198 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,031 | INFO | __main__ | Received prediction prediction-81012764-70091-160-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,033 | INFO | __main__ | Loaded prediction prediction-81012764-70091-160-Red into PostgreSQL.
+2026-11-21 18:13:25,035 | INFO | __main__ | Committed Kafka offset 199 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,035 | INFO | __main__ | Received prediction prediction-ADDED-1585096323-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,037 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096323-70068-190-Red into PostgreSQL.
+2026-11-21 18:13:25,040 | INFO | __main__ | Committed Kafka offset 200 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,040 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,043 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:25,046 | INFO | __main__ | Committed Kafka offset 201 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,046 | INFO | __main__ | Received prediction prediction-ADDED-1585096338-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,048 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096338-70070-180-Red into PostgreSQL.
+2026-11-21 18:13:25,050 | INFO | __main__ | Committed Kafka offset 202 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,051 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70078-140-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,052 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70078-140-Red into PostgreSQL.
+2026-11-21 18:13:25,054 | INFO | __main__ | Committed Kafka offset 203 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,054 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,055 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:25,058 | INFO | __main__ | Committed Kafka offset 204 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,058 | INFO | __main__ | Received prediction prediction-81012671-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,060 | INFO | __main__ | Loaded prediction prediction-81012671-70088-80-Red into PostgreSQL.
+2026-11-21 18:13:25,062 | INFO | __main__ | Committed Kafka offset 205 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,062 | INFO | __main__ | Received prediction prediction-ADDED-1585096308-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,063 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096308-70098-40-Red into PostgreSQL.
+2026-11-21 18:13:25,066 | INFO | __main__ | Committed Kafka offset 206 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,067 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70076-150-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,068 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70076-150-Red into PostgreSQL.
+2026-11-21 18:13:25,070 | INFO | __main__ | Committed Kafka offset 207 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,070 | INFO | __main__ | Received prediction prediction-ADDED-1585096349-70101-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,071 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096349-70101-200-Red into PostgreSQL.
+2026-11-21 18:13:25,074 | INFO | __main__ | Committed Kafka offset 208 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,074 | INFO | __main__ | Received prediction prediction-81012764-70093-170-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,075 | INFO | __main__ | Loaded prediction prediction-81012764-70093-170-Red into PostgreSQL.
+2026-11-21 18:13:25,078 | INFO | __main__ | Committed Kafka offset 209 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,078 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,080 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:25,082 | INFO | __main__ | Committed Kafka offset 210 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,082 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,083 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:25,086 | INFO | __main__ | Committed Kafka offset 211 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,086 | INFO | __main__ | Received prediction prediction-ADDED-1585096323-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,087 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096323-70066-200-Red into PostgreSQL.
+2026-11-21 18:13:25,089 | INFO | __main__ | Committed Kafka offset 212 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,090 | INFO | __main__ | Received prediction prediction-ADDED-1585096311-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,091 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096311-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,093 | INFO | __main__ | Committed Kafka offset 213 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,093 | INFO | __main__ | Received prediction prediction-ADDED-1585096338-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,094 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096338-70068-190-Red into PostgreSQL.
+2026-11-21 18:13:25,096 | INFO | __main__ | Committed Kafka offset 214 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,096 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70074-160-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,097 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70074-160-Red into PostgreSQL.
+2026-11-21 18:13:25,099 | INFO | __main__ | Committed Kafka offset 215 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,100 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,101 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:25,103 | INFO | __main__ | Committed Kafka offset 216 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,103 | INFO | __main__ | Received prediction prediction-ADDED-1585096349-70103-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,104 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096349-70103-210-Red into PostgreSQL.
+2026-11-21 18:13:25,107 | INFO | __main__ | Committed Kafka offset 217 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,107 | INFO | __main__ | Received prediction prediction-ADDED-1585096323-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,108 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096323-70064-210-Red into PostgreSQL.
+2026-11-21 18:13:25,111 | INFO | __main__ | Committed Kafka offset 218 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,111 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70072-170-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,112 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70072-170-Red into PostgreSQL.
+2026-11-21 18:13:25,115 | INFO | __main__ | Committed Kafka offset 219 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,116 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,119 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:25,122 | INFO | __main__ | Committed Kafka offset 220 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,122 | INFO | __main__ | Received prediction prediction-81012671-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,124 | INFO | __main__ | Loaded prediction prediction-81012671-70086-90-Red into PostgreSQL.
+2026-11-21 18:13:25,126 | INFO | __main__ | Committed Kafka offset 221 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,126 | INFO | __main__ | Received prediction prediction-ADDED-1585096338-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,128 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096338-70066-200-Red into PostgreSQL.
+2026-11-21 18:13:25,130 | INFO | __main__ | Committed Kafka offset 222 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,131 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,132 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:25,134 | INFO | __main__ | Committed Kafka offset 223 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,135 | INFO | __main__ | Received prediction prediction-ADDED-1585096332-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,136 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096332-70104-10-Red into PostgreSQL.
+2026-11-21 18:13:25,138 | INFO | __main__ | Committed Kafka offset 224 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,138 | INFO | __main__ | Received prediction prediction-ADDED-1585096323-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,140 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096323-70061-220-Red into PostgreSQL.
+2026-11-21 18:13:25,142 | INFO | __main__ | Committed Kafka offset 225 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,142 | INFO | __main__ | Received prediction prediction-ADDED-1585096338-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,143 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096338-70064-210-Red into PostgreSQL.
+2026-11-21 18:13:25,146 | INFO | __main__ | Committed Kafka offset 226 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,146 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,148 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,151 | INFO | __main__ | Committed Kafka offset 227 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,152 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70070-180-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,153 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70070-180-Red into PostgreSQL.
+2026-11-21 18:13:25,156 | INFO | __main__ | Committed Kafka offset 228 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,157 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,158 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:25,161 | INFO | __main__ | Committed Kafka offset 229 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,162 | INFO | __main__ | Received prediction prediction-ADDED-1585096349-70105-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,163 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096349-70105-220-Red into PostgreSQL.
+2026-11-21 18:13:25,166 | INFO | __main__ | Committed Kafka offset 230 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,166 | INFO | __main__ | Received prediction prediction-81012672-70092-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,169 | INFO | __main__ | Loaded prediction prediction-81012672-70092-60-Red into PostgreSQL.
+2026-11-21 18:13:25,171 | INFO | __main__ | Committed Kafka offset 231 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,171 | INFO | __main__ | Received prediction prediction-ADDED-1585096332-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,172 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096332-70102-20-Red into PostgreSQL.
+2026-11-21 18:13:25,174 | INFO | __main__ | Committed Kafka offset 232 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,175 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,176 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:25,178 | INFO | __main__ | Committed Kafka offset 233 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,178 | INFO | __main__ | Received prediction prediction-81012672-70090-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,179 | INFO | __main__ | Loaded prediction prediction-81012672-70090-70-Red into PostgreSQL.
+2026-11-21 18:13:25,180 | INFO | __main__ | Committed Kafka offset 234 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,180 | INFO | __main__ | Received prediction prediction-ADDED-1585096338-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,181 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096338-70061-220-Red into PostgreSQL.
+2026-11-21 18:13:25,183 | INFO | __main__ | Committed Kafka offset 235 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,183 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70068-190-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,184 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70068-190-Red into PostgreSQL.
+2026-11-21 18:13:25,186 | INFO | __main__ | Committed Kafka offset 236 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,186 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,187 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:25,190 | INFO | __main__ | Committed Kafka offset 237 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,190 | INFO | __main__ | Received prediction prediction-ADDED-1585096326-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,191 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096326-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,193 | INFO | __main__ | Committed Kafka offset 238 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,194 | INFO | __main__ | Received prediction prediction-ADDED-1585096332-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,195 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096332-70100-30-Red into PostgreSQL.
+2026-11-21 18:13:25,197 | INFO | __main__ | Committed Kafka offset 239 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,197 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,199 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:25,201 | INFO | __main__ | Committed Kafka offset 240 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,201 | INFO | __main__ | Received prediction prediction-81012672-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,202 | INFO | __main__ | Loaded prediction prediction-81012672-70088-80-Red into PostgreSQL.
+2026-11-21 18:13:25,204 | INFO | __main__ | Committed Kafka offset 241 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,204 | INFO | __main__ | Received prediction prediction-ADDED-1585096332-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,205 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096332-70098-40-Red into PostgreSQL.
+2026-11-21 18:13:25,208 | INFO | __main__ | Committed Kafka offset 242 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,208 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,209 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:25,211 | INFO | __main__ | Committed Kafka offset 243 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,211 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70066-200-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,213 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70066-200-Red into PostgreSQL.
+2026-11-21 18:13:25,215 | INFO | __main__ | Committed Kafka offset 244 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,216 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,217 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:25,218 | INFO | __main__ | Committed Kafka offset 245 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,219 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,219 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,221 | INFO | __main__ | Committed Kafka offset 246 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,221 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70064-210-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,222 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70064-210-Red into PostgreSQL.
+2026-11-21 18:13:25,224 | INFO | __main__ | Committed Kafka offset 247 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,224 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,225 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:25,227 | INFO | __main__ | Committed Kafka offset 248 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,227 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,228 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:25,230 | INFO | __main__ | Committed Kafka offset 249 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,230 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,231 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:25,234 | INFO | __main__ | Committed Kafka offset 250 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,234 | INFO | __main__ | Received prediction prediction-ADDED-1585096345-70061-220-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,235 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096345-70061-220-Red into PostgreSQL.
+2026-11-21 18:13:25,237 | INFO | __main__ | Committed Kafka offset 251 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,237 | INFO | __main__ | Received prediction prediction-81012672-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,238 | INFO | __main__ | Loaded prediction prediction-81012672-70086-90-Red into PostgreSQL.
+2026-11-21 18:13:25,240 | INFO | __main__ | Committed Kafka offset 252 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,240 | INFO | __main__ | Received prediction prediction-ADDED-1585096350-70104-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,242 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096350-70104-10-Red into PostgreSQL.
+2026-11-21 18:13:25,244 | INFO | __main__ | Committed Kafka offset 253 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,244 | INFO | __main__ | Received prediction prediction-ADDED-1585096303-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,245 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096303-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,247 | INFO | __main__ | Committed Kafka offset 254 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,247 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,248 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:25,249 | INFO | __main__ | Committed Kafka offset 255 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,249 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,251 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:25,252 | INFO | __main__ | Committed Kafka offset 256 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,252 | INFO | __main__ | Received prediction prediction-81012673-70092-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,253 | INFO | __main__ | Loaded prediction prediction-81012673-70092-60-Red into PostgreSQL.
+2026-11-21 18:13:25,255 | INFO | __main__ | Committed Kafka offset 257 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,255 | INFO | __main__ | Received prediction prediction-ADDED-1585096350-70102-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,257 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096350-70102-20-Red into PostgreSQL.
+2026-11-21 18:13:25,259 | INFO | __main__ | Committed Kafka offset 258 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,260 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,261 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:25,263 | INFO | __main__ | Committed Kafka offset 259 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,264 | INFO | __main__ | Received prediction prediction-81012673-70090-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,264 | INFO | __main__ | Loaded prediction prediction-81012673-70090-70-Red into PostgreSQL.
+2026-11-21 18:13:25,267 | INFO | __main__ | Committed Kafka offset 260 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,267 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,268 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:25,270 | INFO | __main__ | Committed Kafka offset 261 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,270 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70063-10-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,271 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70063-10-Red into PostgreSQL.
+2026-11-21 18:13:25,272 | INFO | __main__ | Committed Kafka offset 262 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,272 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,273 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:25,275 | INFO | __main__ | Committed Kafka offset 263 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,275 | INFO | __main__ | Received prediction prediction-ADDED-1585096350-70100-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,276 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096350-70100-30-Red into PostgreSQL.
+2026-11-21 18:13:25,278 | INFO | __main__ | Committed Kafka offset 264 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,278 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,279 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:25,280 | INFO | __main__ | Committed Kafka offset 265 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,280 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,281 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:25,282 | INFO | __main__ | Committed Kafka offset 266 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,283 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70065-20-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,283 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70065-20-Red into PostgreSQL.
+2026-11-21 18:13:25,285 | INFO | __main__ | Committed Kafka offset 267 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,285 | INFO | __main__ | Received prediction prediction-81012673-70088-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,286 | INFO | __main__ | Loaded prediction prediction-81012673-70088-80-Red into PostgreSQL.
+2026-11-21 18:13:25,287 | INFO | __main__ | Committed Kafka offset 268 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,288 | INFO | __main__ | Received prediction prediction-ADDED-1585096350-70098-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,288 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096350-70098-40-Red into PostgreSQL.
+2026-11-21 18:13:25,290 | INFO | __main__ | Committed Kafka offset 269 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,290 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,291 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:25,293 | INFO | __main__ | Committed Kafka offset 270 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,293 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70067-30-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,294 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70067-30-Red into PostgreSQL.
+2026-11-21 18:13:25,296 | INFO | __main__ | Committed Kafka offset 271 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,296 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,297 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:25,299 | INFO | __main__ | Committed Kafka offset 272 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,299 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,300 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:25,301 | INFO | __main__ | Committed Kafka offset 273 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,301 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,302 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,304 | INFO | __main__ | Committed Kafka offset 274 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,304 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70069-40-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,304 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70069-40-Red into PostgreSQL.
+2026-11-21 18:13:25,306 | INFO | __main__ | Committed Kafka offset 275 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,307 | INFO | __main__ | Received prediction prediction-81012673-70086-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,308 | INFO | __main__ | Loaded prediction prediction-81012673-70086-90-Red into PostgreSQL.
+2026-11-21 18:13:25,309 | INFO | __main__ | Committed Kafka offset 276 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,310 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,311 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:25,312 | INFO | __main__ | Committed Kafka offset 277 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,312 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,313 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,315 | INFO | __main__ | Committed Kafka offset 278 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,315 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70071-50-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,317 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70071-50-Red into PostgreSQL.
+2026-11-21 18:13:25,319 | INFO | __main__ | Committed Kafka offset 279 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,319 | INFO | __main__ | Received prediction prediction-ADDED-1585096324-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,320 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096324-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,322 | INFO | __main__ | Committed Kafka offset 280 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,323 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70073-60-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,324 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70073-60-Red into PostgreSQL.
+2026-11-21 18:13:25,326 | INFO | __main__ | Committed Kafka offset 281 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,326 | INFO | __main__ | Received prediction prediction-ADDED-1585096339-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,327 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096339-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,328 | INFO | __main__ | Committed Kafka offset 282 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,329 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70075-70-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,329 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70075-70-Red into PostgreSQL.
+2026-11-21 18:13:25,331 | INFO | __main__ | Committed Kafka offset 283 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,331 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70077-80-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,332 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70077-80-Red into PostgreSQL.
+2026-11-21 18:13:25,333 | INFO | __main__ | Committed Kafka offset 284 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,333 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70079-90-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,334 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70079-90-Red into PostgreSQL.
+2026-11-21 18:13:25,336 | INFO | __main__ | Committed Kafka offset 285 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,336 | INFO | __main__ | Received prediction prediction-ADDED-1585096346-70081-100-Red from Kafka topic mbta-predictions.
+2026-11-21 18:13:25,337 | INFO | __main__ | Loaded prediction prediction-ADDED-1585096346-70081-100-Red into PostgreSQL.
+2026-11-21 18:13:25,339 | INFO | __main__ | Committed Kafka offset 286 for topic mbta-predictions partition 0.
+2026-11-21 18:13:25,339 | INFO | __main__ | Received alert 1037418 from Kafka topic mbta-alerts.
+2026-11-21 18:13:25,340 | INFO | __main__ | Loaded alert 1037418 into PostgreSQL.
+2026-11-21 18:13:25,341 | INFO | __main__ | Committed Kafka offset 3 for topic mbta-alerts partition 0.
+2026-11-21 18:13:25,342 | INFO | __main__ | Received alert 1039759 from Kafka topic mbta-alerts.
+2026-11-21 18:13:25,343 | INFO | __main__ | Loaded alert 1039759 into PostgreSQL.
+2026-11-21 18:13:25,345 | INFO | __main__ | Committed Kafka offset 4 for topic mbta-alerts partition 0.
+2026-11-21 18:13:25,345 | INFO | __main__ | Received alert 1032947 from Kafka topic mbta-alerts.
+2026-11-21 18:13:25,346 | INFO | __main__ | Loaded alert 1032947 into PostgreSQL.
+2026-11-21 18:13:25,348 | INFO | __main__ | Committed Kafka offset 5 for topic mbta-alerts partition 0.

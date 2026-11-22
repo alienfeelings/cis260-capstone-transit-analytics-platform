@@ -1,0 +1,19 @@
+# Python runtime
+FROM python:3.12-slim
+
+# Container working directory
+WORKDIR /app
+
+# Python configuration
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project source code
+COPY . .
+
+# Start the MBTA realtime collectors
+CMD ["python", "run_collectors.py"]

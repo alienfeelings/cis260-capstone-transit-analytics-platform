@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 
 from confluent_kafka import Producer
 
@@ -8,7 +9,10 @@ logger = logging.getLogger(__name__)
 
 
 KAFKA_CONFIG = {
-    "bootstrap.servers": "127.0.0.1:9092"
+    "bootstrap.servers": os.getenv(
+        "KAFKA_BOOTSTRAP_SERVERS",
+        "127.0.0.1:9092"
+    )
 }
 
 TOPIC_VEHICLES = "mbta-vehicles"
