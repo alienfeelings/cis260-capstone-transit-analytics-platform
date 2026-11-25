@@ -176,6 +176,16 @@ using Ctrl+C gives consumer.close() a chance to run properly.
     - PostgreSQL
     - Streamlit dashboard
 
+    ### After compose integration:
+    - Start Kafka only = docker compose up -d kafka
+    - Start Kafka, consumer, and dashboard = docker compose up -d
+    - Check running services = docker compose ps
+    - View Kafka logs = docker compose logs -f kafka
+    - Stop Kafka = docker compose stop kafka
+    - Stop the Compose application = docker compose down
+    - Run one collector session = docker compose run --rm collector 
+    - View consumer logs in real time = docker compose logs -f consumer
+
 Airflow
 ====
 
@@ -186,6 +196,8 @@ export AIRFLOW_HOME=~/airflow
 airflow standalone
 
 Edit .conf if having trouble making airflow-pg connection
+
+Dashboard url: http://localhost:8080/
 
 to login into airflow dashboard:
 un: admin

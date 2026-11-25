@@ -359,3 +359,22 @@ Run analytics
 ## 9. Troubleshooting
 
 Please refer to PROJECT_ROOT/ERROR_LOG.md
+
+Kafka - compose
+===================
+Start Kafka, consumer, and dashboard
+- docker compose up -d
+
+Check status
+- docker compose ps
+
+Run the collector manually
+- docker compose run --rm collector
+
+View consumer activity
+- docker compose logs -f consumer
+
+
+## Docker Deployment
+
+See [Docker Operations](docs/docker_operations.md) for container startup, monitoring, storage, and troubleshooting instructions.

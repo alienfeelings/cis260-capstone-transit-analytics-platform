@@ -57,6 +57,9 @@ services:
     restart: unless-stopped
 
   collector:
+    profiles:
+      - manual
+
     build:
       context: .
       dockerfile: Dockerfile.collector

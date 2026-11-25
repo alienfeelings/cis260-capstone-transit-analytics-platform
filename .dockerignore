@@ -14,3 +14,5 @@ __pycache__/
 *.log
 
 data/raw/
+data/gtfs/
+data/gtfs_incoming/

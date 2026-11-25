@@ -6,3 +6,6 @@ data/
 .idea/
 .vscode/
 mbta_pipeline_before_gtfs_refresh.backup
+
+data/gtfs_incoming/
+data/gtfs_staging/
