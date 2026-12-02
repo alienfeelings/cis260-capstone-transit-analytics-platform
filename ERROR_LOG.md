@@ -204,6 +204,9 @@ un: admin
 pw: retrieve with command below
 cat ~/airflow/simple_auth_manager_passwords.json.generated
 
+start Airflow from compose
+docker compose --env-file .env.airflow -f compose.yaml -f compose.airflow.yaml up -d airflow-db airflow-api-server airflow-dag-processor airflow-scheduler
+
 
 Streamlit dashboard
 ====

@@ -1,0 +1,77 @@
+
+# Add this alongside the EXISTING compose.yaml; do not overwrite it.
+# All commands should include BOTH -f options and --env-file .env.airflow.
+
+x-mbta-airflow-common: &mbta-airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile.airflow
+  image: mbta-airflow:3.4.0
+  env_file:
+    - .env.airflow
+  environment: &mbta-airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "True"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api-server:8080/execution/
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: admin:admin
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/auth/passwords.json.generated
+    AIRFLOW__CORE__FERNET_KEY: "${AIRFLOW_FERNET_KEY:?Set AIRFLOW_FERNET_KEY in .env.airflow}"
+    AIRFLOW__API_AUTH__JWT_SECRET: "${AIRFLOW_JWT_SECRET:?Set AIRFLOW_JWT_SECRET in .env.airflow}"
+    AIRFLOW__API__BASE_URL: http://localhost:8081
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg://airflow:${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env.airflow}@airflow-db:5432/airflow"
+    MBTA_PROJECT_ROOT: /opt/airflow/project
+  volumes: &mbta-airflow-volumes
+    - ./airflow/dags:/opt/airflow/dags:ro
+    - ./ingestion:/opt/airflow/project/ingestion:ro
+    - ./data/gtfs_staging:/opt/airflow/project/data/gtfs_staging
+    - mbta-airflow-logs:/opt/airflow/logs
+    - mbta-airflow-auth:/opt/airflow/auth
+  depends_on:
+    airflow-db:
+      condition: service_healthy
+
+services:
+  airflow-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_DB: airflow
+      POSTGRES_PASSWORD: "${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env.airflow}"
+    volumes:
+      - mbta-airflow-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *mbta-airflow-common
+    profiles: ["setup"]
+    command: ["bash", "-c", "airflow db migrate"]
+    restart: "no"
+
+  airflow-api-server:
+    <<: *mbta-airflow-common
+    command: ["api-server"]
+    ports:
+      - "127.0.0.1:8081:8080"
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *mbta-airflow-common
+    command: ["scheduler"]
+    restart: unless-stopped
+
+  airflow-dag-processor:
+    <<: *mbta-airflow-common
+    command: ["dag-processor"]
+    restart: unless-stopped
+
+volumes:
+  mbta-airflow-db-data:
+  mbta-airflow-logs:
+  mbta-airflow-auth:

@@ -39,7 +39,7 @@ MAX_MEMBER_BYTES = 1024 * 1024 * 1024  # 1 GiB per extracted CSV
 STAGING_RETENTION_DAYS = 7
 STAGING_MIN_SNAPSHOTS = 3
 # First test only prints eligible directories. Set False after inspection.
-STAGING_CLEANUP_DRY_RUN = False
+STAGING_CLEANUP_DRY_RUN = True
 
 CONNECTION_ID = "mbta_postgres"
 # Run the companion step28F_feed_state.sql in mbta_pipeline before this DAG.
