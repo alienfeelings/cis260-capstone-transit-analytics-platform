@@ -1,380 +1,300 @@
-# MBTA Data Pipeline & Analytics Platform 
+# MBTA Real-Time Transit Data Pipeline & Analytics Platform
 
-## 1. Overview
+An end-to-end Python data engineering capstone for collecting, transporting, storing, validating, and analyzing Massachusetts Bay Transportation Authority (MBTA) data. The platform ingests MBTA real-time vehicle positions, arrival/departure predictions, and service alerts; retains timestamped JSON snapshots; uses Apache Kafka to transport observations; stores structured data in PostgreSQL; and visualizes results with Streamlit. Apache Airflow orchestrates validation and controlled refreshes of static GTFS reference data.
 
-An end-to-end platform that continuously ingests 
-MBTA realtime and static GTFS data, processes vehicle and trip 
-events, stores both raw and processed data in PostgreSQL, 
-and provides dashboards for analyzing transit performance. 
+The current development deployment uses **Docker Compose** for Kafka, the Kafka consumer, Streamlit, and Airflow. The application database **`mbta_pipeline` runs on PostgreSQL 18 on Windows**, while Airflow has a separate PostgreSQL metadata database inside Docker.
 
-## 2. Architecture
+## 1. Architecture
 
-MBTA API + GTFS → Python ingestion → 
-JSON snapshots → ETL/loaders → PostgreSQL → 
-analytics layer → Streamlit/dashboard
+### Real-time ingestion
 
-## 3. Tech Stack
+```text
+MBTA V3 API (/vehicles, /predictions, /alerts)
+                  |
+                  v
+Python collectors (ingestion/realtime/)
+                  |
+                  v
+Timestamped JSON snapshots (data/raw/)
+                  |
+                  v
+Kafka producer (streaming/producer.py)
+                  |
+                  v
+Apache Kafka (mbta-vehicles, mbta-predictions, mbta-alerts)
+                  |
+                  v
+Kafka consumer (streaming/consumer.py)
+                  |
+                  +--> Transformations and PostgreSQL COPY loaders
+                  +--> Processed-message tracking (same DB transaction)
+                  |
+                  v
+PostgreSQL on Windows (mbta_pipeline)
+                  |
+                  v
+Streamlit dashboard (dashboard/app.py)
+```
 
-Python 3.12, PostgreSQL, psycopg, requests, 
-python-dotenv, MBTA V3 API, GTFS, and eventually Streamlit.
+The **collector and Kafka producer are separate execution steps** in the tested development workflow. The collector normally runs on demand via the `manual` Docker Compose profile, and the producer is invoked from the configured Windows Python virtual environment. The Kafka consumer runs continuously under Compose.
 
-## 4. Repository Structure
+### Static GTFS reference-data workflow
 
-- PROJECT_ROOT
-    - PROJECT_ROOT/ingestion/realtime/\
-      - Ingestion files that pull MBTA V3 API live data & create JSON snapshot
-    - PROJECT_ROOT/ingestion/static/load_gtfs.py\
-      - loads static GTFS data into PostgreSQL
-    - PROJECT_ROOT/database/create_schema.py/\
-      - database schema creation .py file
-    - PROJECT_ROOT/database/schema.sql/\
-      - database schema structure
-    - PROJECT_ROOT/analytics/*.sql/\
-      - PostgreSQL relationship logic
-    - PROJECT_ROOT/data/raw/
-      - /alerts/
-      - /predictions/
-      - /vehicles/\
-        - JSON snapshots stored here
-    - PROJECT_ROOT/data/gtfs/*.txt/
-      - GTFS static data .txt files
-    - PROJECT_ROOT/transformations/*.py/
-      - reads JSON, transforms and loads them into postgreSQL
-    - PROJECT_ROOT/tests/
-      - API test files
-    - .env
-    - requirements.txt
-    - README.md
+```text
+MBTA GTFS ZIP archive
+        |
+        v
+Apache Airflow 3.4.0 (Docker)
+        |
+        +--> Download and stage GTFS files
+        +--> Validate format, row counts, feed freshness, and safety
+        +--> Test staging load
+        +--> Optionally perform an approved atomic refresh
+        +--> Verify database and manage staging files
+        |
+        v
+PostgreSQL on Windows: routes, stops, trips, stop_times
+```
 
-## 5. Data Sources
+The main DAG is `airflow/dags/mbta_gtfs_refresh.py`. Its live-refresh behavior is explicitly guarded: a **successful scheduled validation run does not imply that production GTFS tables were replaced**. Two other DAG files are tracked—`mbta_snapshot_validation.py` and `mbta_static_validation.py`—but their current operational status should be checked independently before relying on them.
 
-This project uses the MBTA V3 API for realtime transit data and the MBTA GTFS feed for static schedule data.
+For detailed component boundaries and design rationale, see the forthcoming `docs/architecture.md`.
 
-#### MBTA Realtime API
+## 2. Technology stack
 
-Base URL:
+| Technology | Role |
+|---|---|
+| Python 3.12 | API collection, Kafka applications, transformations, validation and tests |
+| `requests`, `python-dotenv` | API requests and local configuration |
+| Apache Kafka (KRaft) | Real-time message transport and consumer offsets |
+| `confluent-kafka` | Python Kafka producer and consumer |
+| PostgreSQL 18 + `psycopg` | Static GTFS tables, observation history, and deduplication tracking |
+| Apache Airflow 3.4.0 | Scheduled GTFS validation and controlled refresh |
+| Streamlit | Interactive transit analytics dashboard |
+| Docker Desktop + Docker Compose | Containerized service management |
+| pytest | Python source/API tests |
 
-`https://api-v3.mbta.com`
+## 3. Repository structure
 
-The pipeline uses the following endpoints:
+```text
+.
+├── airflow/
+│   └── dags/
+│       ├── mbta_gtfs_refresh.py
+│       ├── mbta_snapshot_validation.py
+│       └── mbta_static_validation.py
+├── dashboard/
+│   └── app.py
+├── database/
+│   ├── schema.sql
+│   ├── create_schema.py
+│   └── test_pg_connection.py
+├── ingestion/
+│   ├── realtime/
+│   │   ├── vehicles.py
+│   │   ├── predictions.py
+│   │   └── alerts.py
+│   └── static/
+│       ├── load_gtfs.py
+│       ├── stage_gtfs.py
+│       └── check_gtfs_update.py
+├── streaming/
+│   ├── producer.py
+│   └── consumer.py
+├── transformations/
+│   ├── vehicles_transform.py
+│   ├── predictions_transform.py
+│   └── alerts_transform.py
+├── tests/                      # Source/API tests
+├── data/                       # Local datasets and snapshots; large data not shown
+│   ├── raw/
+│   │   ├── vehicles/
+│   │   ├── predictions/
+│   │   └── alerts/
+│   └── gtfs_staging/
+├── docs/
+│   └── docker_operations.md
+├── compose.yaml                # Kafka, consumer, dashboard, manual collector
+├── compose.airflow.yaml        # Airflow and its metadata database
+├── Dockerfile.airflow
+└── README.md
+```
+
+This tree highlights the runtime components; supporting configuration, Dockerfiles, analytics files, and historical utilities may also be present. The GTFS data and JSON snapshots are stored locally and should not be treated as source-code files.
+
+## 4. Data sources
+
+### MBTA V3 API
+
+Base URL: **https://api-v3.mbta.com**
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /vehicles` | Retrieves realtime vehicle locations and status information. |
-| `GET /predictions` | Retrieves predicted arrival and departure times for MBTA service. |
-| `GET /alerts` | Retrieves active service alerts, delays, closures, and other disruptions. |
-| `GET /routes` | Retrieves MBTA route information. |
-| `GET /stops` | Retrieves stop and station information. |
-| `GET /schedules` | Retrieves scheduled arrival and departure information. |
+| `GET /vehicles` | Current vehicle positions and status |
+| `GET /predictions` | Predicted arrivals and departures |
+| `GET /alerts` | Service alerts and disruptions |
+| `GET /routes` | Route reference data (supporting API use) |
+| `GET /stops` | Stop/station reference data (supporting API use) |
+| `GET /schedules` | Schedule information (supporting API use) |
 
-Most realtime collection in the current implementation is filtered to the MBTA Red Line using:
+The main real-time collection currently focuses on the **Red Line**, using route filtering such as `filter[route]=Red`. MBTA requests use the API key from `MBTA_API_KEY`, sent with the `x-api-key` request header.
 
-`filter[route]=Red`
+### Static GTFS feed
 
-API authentication is performed using the MBTA API key in the request header:
+Static routes, stops, trips, and stop times come from the MBTA GTFS archive, handled by the Airflow-controlled static-data workflow. This is distinct from the real-time V3 API endpoints.
 
-`x-api-key: <MBTA_API_KEY>`
+## 5. Prerequisites and environment configuration
 
-## 6. Environment Configuration
+1. Windows 11, Python 3.12, and a working Python virtual environment for host-side commands.
+2. Docker Desktop running Linux containers and Docker Compose.
+3. Running Windows PostgreSQL with a database named `mbta_pipeline`.
+4. An MBTA V3 API key.
+5. Project-level `.env` and `.env.airflow` files configured privately; both must be excluded from Git.
 
-Environment configuration (.env) is as follows:
+Example project-level configuration **with placeholders only**:
 
-MBTA_API_KEY="unique_api_key"
-
-POSTGRES_HOST=localhost\
-POSTGRES_PORT=5432\
-POSTGRES_DB=mbta_pipeline\
-POSTGRES_USER=postgres\
-POSTGRES_PASSWORD="password"
-
-#### Notes
-* .env file must never be committed and it must be listed under .gitignore file.
-* You must obtain a unique API key ("unique_api_key") from the MBTA V3 webpage:
-  * https://api-v3.mbta.com/
-* Password is "postgres" by default unless you've created your own.
-
-## 7. Local Setup
-
-#### Bash
-
-git clone <repository-url>\
-cd "PROJECT_ROOT"
-
-python -m venv .venv
-
-#### Windows/PyCharm
-.venv\Scripts\activate\
-pip install -r requirements.txt
-
-### PostgreSQL Database Setup
-
-This project uses PostgreSQL as the primary relational database for storing static GTFS data and realtime MBTA observations.
-
-#### Prerequisites
-
-Install PostgreSQL locally and ensure the PostgreSQL service is running.
-
-The current development environment uses PostgreSQL 18, although the project should work with other recent PostgreSQL versions.
-
-#### Create the Database
-
-Create a local PostgreSQL database named:
-
-```text
-mbta_pipeline
-```
-
-You can create the database through pgAdmin or with the PostgreSQL command line:
-
-```sql
-CREATE DATABASE mbta_pipeline;
-```
-
-#### Environment Variables
-
-Database credentials are stored in a project-level `.env` file.
-
-Create a `.env` file in the project root and define the following variables:
-
-```env
-MBTA_API_KEY=your_mbta_api_key
-
+```dotenv
+MBTA_API_KEY=REPLACE_WITH_YOUR_MBTA_API_KEY
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 POSTGRES_DB=mbta_pipeline
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=your_postgres_password
+POSTGRES_USER=REPLACE_WITH_DB_USER
+POSTGRES_PASSWORD=REPLACE_WITH_DB_PASSWORD
+
+# On Windows, load the two project Compose files with short commands.
+COMPOSE_FILE=compose.yaml;compose.airflow.yaml
+
+# Keep the existing Airflow database password and cryptographic secrets
+# configured for Compose; do not regenerate them on ordinary restarts.
+AIRFLOW_DB_PASSWORD=REPLACE_WITH_EXISTING_VALUE
+AIRFLOW_JWT_SECRET=REPLACE_WITH_EXISTING_VALUE
+AIRFLOW_FERNET_KEY=REPLACE_WITH_EXISTING_VALUE
 ```
 
-Do not commit the `.env` file to version control.
+Airflow's private `.env.airflow` also supplies its `mbta_postgres` connection (via `AIRFLOW_CONN_MBTA_POSTGRES`) to the Windows database. Docker containers use **`host.docker.internal:5432`**, not `localhost:5432`, to reach Windows PostgreSQL. Host-side Python uses its locally configured database host.
 
-The application loads these values using `python-dotenv`.
+**Never commit passwords, tokens, generated Airflow administrator credentials, or `.env` files.** Airflow's Simple Auth Manager is suitable only for this local capstone deployment, not as production-grade authentication.
 
-#### Database Connection
+## 6. Initial database setup (first-time only)
 
-Python scripts connect to PostgreSQL using `psycopg`.
+This section applies when setting up a new installation, **not** each time the platform starts.
 
-Database configuration is loaded from environment variables rather than being hard-coded into the source code.
+Create the `mbta_pipeline` database using pgAdmin or PostgreSQL administration tools, configure `.env`, and verify the Python connection:
 
-Example configuration:
-
-```python
-DB_HOST = os.getenv("POSTGRES_HOST")
-DB_PORT = os.getenv("POSTGRES_PORT")
-DB_NAME = os.getenv("POSTGRES_DB")
-DB_USER = os.getenv("POSTGRES_USER")
-DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+```powershell
+python database/test_pg_connection.py
 ```
 
-A connection is then created with:
+Create the schema:
 
-```python
-connection = psycopg.connect(
-    host=DB_HOST,
-    port=DB_PORT,
-    dbname=DB_NAME,
-    user=DB_USER,
-    password=DB_PASSWORD
-)
-```
-
-#### Test the Connection
-
-Before creating the schema or loading data, verify that the application can connect to PostgreSQL:
-
-```bash
-python database/test_connection.py
-```
-
-A successful connection confirms that:
-
-- PostgreSQL is running
-- the `mbta_pipeline` database exists
-- the credentials in `.env` are correct
-- the Python environment can connect through `psycopg`
-
-#### Create the Database Schema
-
-Once the database connection has been verified, create the project tables:
-
-```bash
+```powershell
 python database/create_schema.py
 ```
 
-This script creates the tables required for the pipeline, including tables used for static GTFS data and realtime observations.
+The schema is defined in `database/schema.sql`. Core tables include `routes`, `stops`, `trips`, `stop_times`, `vehicle_positions`, `predictions`, and `alerts`. The Kafka consumer's replay protection also uses `public.kafka_processed_messages` (see the data model section).
 
-Run this step before attempting to load GTFS or realtime data.
+For an existing populated database, **do not recreate or refresh tables without first checking the script's behavior and verifying a backup**. Static GTFS loading is primarily controlled by the Airflow DAG in the current deployment; the implementation is in `ingestion/static/load_gtfs.py`.
 
-#### Load Static GTFS Data
+If installing host-side dependencies from the repository's requirements file, use the project's configured virtual environment and check the installed dependencies before execution.
 
-After the schema has been created, load the MBTA GTFS dataset into PostgreSQL:
+## 7. Quick start — existing configured environment
 
-```bash
-python database/load_gtfs.py
+From the repository root in **PowerShell**:
+
+```powershell
+docker compose config --quiet
+docker compose up -d
+docker compose ps
 ```
 
-The GTFS loader populates static transit tables including:
+The seven default services are `kafka`, `consumer`, `dashboard`, `airflow-db`, `airflow-api-server`, `airflow-scheduler`, and `airflow-dag-processor`. The collector (`manual` profile) and Airflow initialization (`setup` profile) are excluded from routine startup.
 
-- `routes`
-- `stops`
-- `trips`
-- `stop_times`
+| Interface | Local URL |
+|---|---|
+| Streamlit analytics dashboard | http://localhost:8501 |
+| Airflow DAG dashboard | http://localhost:8081 |
 
-#### Load Realtime Data
+### Collect and publish one real-time batch
 
-Realtime MBTA API responses are first stored as JSON snapshots. Separate loader scripts transform those snapshots and insert them into PostgreSQL.
+```powershell
+# Start the manually profiled collector.
+docker compose --profile manual up -d collector
 
-Run the loaders with:
+# Inspect collection activity and new snapshots.
+docker compose logs --tail=40 collector
 
-```bash
-python database/load_vehicles.py
-python database/load_predictions.py
-python database/load_alerts.py
+# Stop after a successful collection cycle.
+docker compose stop collector
+
+# From the host-side Python virtual environment, publish to Kafka.
+python -m streaming.producer
+
+# Inspect consumer processing.
+docker compose logs --tail=40 consumer
 ```
 
-The expected setup order is therefore:
+Raw JSON snapshots reside in `data/raw/{vehicles,predictions,alerts}/`. For a controlled batch, inspect the producer's selection behavior to avoid accidentally republishing existing snapshots. Publishing the same payload again creates a new Kafka message offset.
 
-```text
-Install PostgreSQL
-        ↓
-Create mbta_pipeline database
-        ↓
-Configure .env
-        ↓
-Test database connection
-        ↓
-Run create_schema.py
-        ↓
-Load GTFS static data
-        ↓
-Collect realtime JSON snapshots
-        ↓
-Load realtime observations into PostgreSQL
+Check Kafka consumer lag:
+
+```powershell
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group mbta-realtime-consumer
 ```
 
-#### Common Connection Issues
+For startup/shutdown, monitoring, persistent volumes, rebuilding, and recovery, see **[Docker Operations](docs/docker_operations.md)**.
 
-If PostgreSQL returns:
+## 8. PostgreSQL data model and processing guarantees
 
-```text
-psycopg.OperationalError: no password supplied
+| Area | PostgreSQL tables |
+|---|---|
+| Static GTFS | `routes`, `stops`, `trips`, `stop_times` |
+| Real-time observation history | `vehicle_positions`, `predictions`, `alerts` |
+| Consumer replay tracking | `kafka_processed_messages` |
+| GTFS refresh tracking | `mbta_gtfs_feed_state` |
+
+The consumer transforms each Kafka observation and loads it through PostgreSQL `COPY`. To defend against reprocessing the **same Kafka message**, it records the message's `(topic, partition_id, message_offset)` in `kafka_processed_messages` **in the same PostgreSQL transaction** as the observation load.
+
+The consumer commits PostgreSQL **before** committing the Kafka offset. On replay, a previously tracked topic/partition/offset is recognized and the observation load is skipped; the offset is still committed. This provides a targeted idempotency guarantee for replay of the same Kafka position, **not** for identical data published as separate messages.
+
+The current database enforces `trips.route_id → routes.route_id` and `stop_times` references to `trips` and `stops`. Real-time observation tables do not enforce foreign keys to changing static GTFS tables.
+
+## 9. Verified testing and known limitations
+
+Step 29 integration and reliability testing verified:
+
+- MBTA snapshot creation for vehicles, predictions, and alerts.
+- Kafka transport, a stable consumer group, zero lag after processing, and matching new PostgreSQL records.
+- Data quality checks for nonblank source IDs, collection timestamps, vehicle coordinates, speed, and bearing.
+- Real-time route and stop reference matches against static GTFS tables.
+- Streamlit's latest-observation timestamps matching PostgreSQL.
+- Docker Airflow's eight-task GTFS DAG completing successfully.
+- Recovery after consumer restart, Kafka broker restart, and a full Compose shutdown/recreation.
+- Deliberate Kafka replay of `mbta-alerts`, partition 0, offset 20: the consumer logged **skipped previously processed Kafka message**, and the PostgreSQL alert count did not increase.
+
+**Documented source-alignment exception:** Some real-time trip identifiers, including `ADDED-...` and `NONREV-...`, do not appear in the current static GTFS `trips` table. These are not automatically invalid observations; downstream joins must handle unmatched trip references.
+
+A test of replaying one Kafka message does **not** establish exactly-once processing for distinct Kafka messages with identical payloads, nor does this local single-broker deployment provide production high availability.
+
+Run source/API tests using the configured Python environment:
+
+```powershell
+python -m pytest tests
 ```
 
-verify that `POSTGRES_PASSWORD` is defined in `.env` and that the application is loading the project-level `.env` file.
+## 10. Operations, troubleshooting, and security
 
-If authentication fails, verify that the username and password match the PostgreSQL credentials configured locally.
+See **[docs/docker_operations.md](docs/docker_operations.md)** for commands to inspect services and logs, Kafka listeners (`kafka:29092` internally, `localhost:9092` on Windows), persistent volumes, and common recovery scenarios.
 
-If a loader returns an error such as:
+For a full Compose shutdown that includes the manual collector:
 
-```text
-relation "stop_times" does not exist
+```powershell
+docker compose --profile manual down
 ```
 
-run:
+Restart standard services with `docker compose up -d`. **Do not use `docker compose down -v` during routine operations**; it can delete Compose-managed volumes and their persistent data. Docker volume persistence does not replace database backups.
 
-```bash
-python database/create_schema.py
-```
+The main application database remains outside Docker on Windows. The Airflow metadata PostgreSQL database is separate from `mbta_pipeline` and stored using a named Docker volume.
 
-before running the data loaders.
+---
 
-## 8. Pipeline Execution
-
-The pipeline is executed in stages. Static GTFS data should be loaded before realtime observations so that reference data such as routes, stops, and trips is available in PostgreSQL.
-
-### a. Verify the PostgreSQL Connection
-
-Ensure PostgreSQL is running and the required database credentials are configured in the project-level `.env` file.
-
-Run:
-
-**bash**\
-PROJECT_ROOT/database/test_pg_connection.py
-
-### b. Create the Database Schema
-
-PROJECT_ROOT/database/create_schema.py\
-Stored in: database/schema.sql
-
-### c. Load Static GTFS Data
-
-PROJECT_ROOT/ingestion/static/load_gtfs.py\
-Stored in: data/gtfs/
-
-### d. Collect Realtime MBTA Data
-
-Run collectors individually:\
-PROJECT_ROOT/ingestion/realtime/vehicles.py\
-PROJECT_ROOT/ingestion/realtime/predictions.py\
-PROJECT_ROOT/ingestion/realtime/alerts.py
-
-Raw JSON snapshots are stored in:\
-PROJECT_ROOT/data/raw/vehicles/\
-PROJECT_ROOT/data/raw/predictions/\
-PROJECT_ROOT/data/raw/alerts/
-
-### e. Transform and Load Realtime Observations
-
-After snapshots have been collected, run transformation scripts:\
-PROJECT_ROOT/transformations/vehicles_transform.py\
-PROJECT_ROOT/transformations/predictions_transform.py\
-PROJECT_ROOT/transformations/alerts_transform.py
-
-### Initial Setup
-
-Only follow these steps if setting up project for the first time
-or rebuilding database:\
-
-PROJECT_ROOT/database/test_pg_connection.py\
-PROJECT_ROOT/database/create_schema.py\
-PROJECT_ROOT/ingestion/static/load_gtfs.py
-
-Setup process:\
-Create database > 
-Configure environment variables >
-Test PostgreSQL connection >
-Create schema >
-Load static GTFS data
-
-### Normal Pipeline Run
-
-Once the database schema and GTFS data already exist, a typical development run only requires collecting 
-new realtime data and loading the resulting observations.
-
-PROJECT_ROOT/ingestion/realtime/vehicles.py\
-PROJECT_ROOT/ingestion/realtime/predictions.py\
-PROJECT_ROOT/ingestion/realtime/alerts.py
-
-PROJECT_ROOT/transformations/vehicles_transform.py\
-PROJECT_ROOT/transformations/predictions_transform.py\
-PROJECT_ROOT/transformations/alerts_transform.py
-
-Normal execution of flow is:
-Collect realtime MBTA data >
-Save timestamped JSON snapshots >
-Transform raw API responses >
-Load observations into PostgreSQL >\
-Run analytics
-
-## 9. Troubleshooting
-
-Please refer to PROJECT_ROOT/ERROR_LOG.md
-
-Kafka - compose
-===================
-Start Kafka, consumer, and dashboard
-- docker compose up -d
-
-Check status
-- docker compose ps
-
-Run the collector manually
-- docker compose run --rm collector
-
-View consumer activity
-- docker compose logs -f consumer
-
-
-## Docker Deployment
-
-See [Docker Operations](docs/docker_operations.md) for container startup, monitoring, storage, and troubleshooting instructions.
+**Project status:** Containerized development platform implemented and tested end to end. This README reflects the verified local architecture as of December 2026, not a production deployment guide.

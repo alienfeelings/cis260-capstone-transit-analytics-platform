@@ -1,161 +1,199 @@
-
 # MBTA Pipeline — Docker Operations
 
 ## Overview
 
-The MBTA realtime pipeline uses Docker Compose to manage:
+The MBTA platform uses **Docker Compose** to manage Kafka, the Kafka consumer, Streamlit, Apache Airflow 3.4.0 and Airflow's separate metadata PostgreSQL database. The MBTA real-time collector is in a **manual** profile; Airflow initialization is a one-time **setup** service.
 
-- Kafka broker — message transport
-- Kafka consumer — PostgreSQL ingestion
-- Streamlit dashboard — analytics visualization
-- Realtime collector — MBTA API ingestion (manual profile)
+The application PostgreSQL database, `mbta_pipeline`, runs separately on Windows. Docker containers access that database using `host.docker.internal`.
 
-PostgreSQL runs separately on Windows.
-Apache Airflow runs separately in WSL Ubuntu.
+For the architecture, project setup and data model, see [README.md](../README%5Bmidterm%5D.md).
 
 ## Prerequisites
 
-- Docker Desktop with Linux containers enabled
-- Docker Compose
-- PostgreSQL running on Windows
-- A configured `.env` file
-- MBTA API credentials
+- Docker Desktop running with Linux containers enabled.
+- Docker Compose available in PowerShell.
+- Windows PostgreSQL running and accessible to the Docker containers.
+- Private `.env` and `.env.airflow` files configured; **never commit them**.
+- The project's Windows `.env` specifies `COMPOSE_FILE=compose.yaml;compose.airflow.yaml`, so normal commands load both Compose files.
 
-## Starting the Pipeline
+Validate configuration without printing expanded credentials:
 
-From the project root:
+```powershell
+docker compose config --quiet
+```
+
+## Start and inspect services
+
+From the repository root:
 
 ```powershell
 docker compose up -d
-```
-
-This starts Kafka, the consumer, and Streamlit.
-
-The collector is excluded from normal startup through its `manual` profile.
-
-Verify services:
-
-```powershell
 docker compose ps
 ```
 
-Open the Streamlit dashboard:
+Normal services are: `kafka`, `consumer`, `dashboard`, `airflow-db`, `airflow-api-server`, `airflow-scheduler`, `airflow-dag-processor`.
 
-http://localhost:8501
+Interfaces:
 
-## Running the Collector
+- Streamlit: http://localhost:8501
+- Airflow: http://localhost:8081
 
-Ensure no other collector is running, including the Windows Task Scheduler instance.
+The `collector` (`manual` profile) is not started by the default command. The `airflow-init` (`setup` profile) should not run during routine startup.
+
+## Collect MBTA snapshots and publish to Kafka
+
+Ensure no duplicate collector process is running from Windows Task Scheduler or elsewhere.
 
 ```powershell
-docker compose run --rm collector
+docker compose --profile manual up -d collector
+docker compose logs --tail=40 collector
 ```
 
-The collector retrieves realtime MBTA information, saves raw JSON snapshots, and publishes messages to Kafka.
+The collector writes snapshots to the bind-mounted directories under `data/raw/{vehicles,predictions,alerts}/`.
 
-Press Ctrl+C to stop collection.
-
-## Viewing Logs
-
-Kafka broker:
+Stop it after the intended collection cycle:
 
 ```powershell
+docker compose stop collector
+```
+
+The Kafka producer is a **separate** step in the tested workflow. From a configured host-side virtual environment:
+
+```powershell
+python -m streaming.producer
+```
+
+The producer connects from Windows using `localhost:9092`; Docker-internal Kafka clients use `kafka:29092`. Check the producer's actual selection behavior before republishing snapshots.
+
+## Logs and monitoring
+
+```powershell
+docker compose logs --tail=40 consumer
 docker compose logs -f kafka
-```
-
-Consumer:
-
-```powershell
-docker compose logs -f consumer
-```
-
-Dashboard:
-
-```powershell
 docker compose logs -f dashboard
+docker compose logs --tail=40 airflow-scheduler
+docker compose logs --tail=40 airflow-dag-processor
 ```
 
-Recent consumer logs:
+Kafka topics:
 
 ```powershell
-docker compose logs --tail=30 consumer
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list
 ```
 
-## Kafka Networking
-
-Internal Docker clients:
-
-`kafka:29092`
-
-Windows clients:
-
-`localhost:9092`
-
-Kafka uses separate internal and external listeners.
-
-## Persistent Storage
-
-Kafka data is stored in the external Docker volume:
-
-`mbta-kafka-data`
-
-Raw JSON snapshots are stored through a bind mount:
-
-`./data/raw:/app/data/raw`
-
-PostgreSQL data remains on Windows.
-
-Do not remove the Kafka volume during routine maintenance.
-
-## Rebuilding Images
-
-After changing Python source code or dependencies:
+Consumer group offsets and lag:
 
 ```powershell
-docker compose build
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group mbta-realtime-consumer
+```
+
+Zero lag means that the group has committed through the topic's current log end; check PostgreSQL independently to verify persistence.
+
+## Networking
+
+| Client | Kafka address |
+|---|---|
+| Other Docker containers | `kafka:29092` |
+| Windows Python clients | `localhost:9092` |
+
+For Windows PostgreSQL (`mbta_pipeline`), Docker services should use `host.docker.internal:5432`, with the configured credentials. Host-side Python normally connects using the Windows PostgreSQL address from `.env`.
+
+## Persistent storage
+
+| Resource | Storage |
+|---|---|
+| Kafka broker's active KRaft directory | Named volume `mbta-kafka-data` mounted at `/tmp/kraft-combined-logs` |
+| Airflow metadata PostgreSQL | Named volume `mbta-airflow-db-data` at `/var/lib/postgresql/data` |
+| Airflow logs and local auth files | Named Compose volumes |
+| Raw MBTA JSON snapshots | Host bind mount under `./data/raw/` |
+| GTFS staging files | Host bind mount under `./data/gtfs_staging/` |
+| Application PostgreSQL | Windows host, outside Compose |
+
+Do not remove named volumes during ordinary maintenance. A persistent volume is **not** a backup; maintain separate PostgreSQL and Kafka recovery plans.
+
+Inspect a container's mounts from PowerShell:
+
+```powershell
+$kafkaId = docker compose ps -q kafka
+docker inspect $kafkaId --format '{{range .Mounts}}{{println .Type .Name .Destination}}{{end}}'
+```
+
+## Restart, stop and shutdown
+
+```powershell
+# Restart one service
+docker compose restart consumer
+
+# Stop the collector without removing it
+docker compose stop collector
+
+# Stop standard services without removing containers
+docker compose stop
+
+# Full shutdown, including manually profiled collector
+docker compose --profile manual down
+
+# Restart normal services
 docker compose up -d
 ```
 
-The manual collector image can also be rebuilt independently:
+`down` removes service containers and Compose networks but normally preserves named volumes. **Do not run `docker compose down -v`** unless intentionally deleting persistent state.
+
+After recreating Compose networks, a manually profiled collector container can occasionally reference an old network. Recreate only that container if necessary:
 
 ```powershell
-docker compose build collector
+docker compose --profile manual up -d --no-deps --force-recreate collector
 ```
 
-## Stopping the Pipeline
+`--force-recreate` is not necessary on normal collector startups.
 
-Stop Compose-managed services:
+## Rebuild an updated service
+
+After editing source code included in a service image:
 
 ```powershell
-docker compose down
+docker compose build consumer
+docker compose up -d --no-deps --force-recreate consumer
 ```
 
-This does not remove the external Kafka data volume or stop PostgreSQL on Windows.
+For an updated Airflow image:
+
+```powershell
+docker compose build airflow-scheduler
+docker compose up -d --force-recreate airflow-api-server airflow-dag-processor airflow-scheduler
+```
+
+Rebuilding and recreating a service is different from restarting an existing container. For code bind-mounted into a container, image rebuild requirements may differ; check the Compose volumes for the service.
+
+## Airflow operations
+
+- Airflow UI: http://localhost:8081
+- Main GTFS DAG: `airflow/dags/mbta_gtfs_refresh.py`
+- Active development safety controls include `RUN_REFRESH`, `APPROVE_LARGE_DECREASE`, `APPROVED_ARCHIVE_SHA256`, and `STAGING_CLEANUP_DRY_RUN`.
+- A validation-only DAG run can still create staging files or write validation metadata. Production GTFS replacement requires the DAG's explicit refresh approvals.
+- Airflow Simple Auth Manager is for this local capstone deployment, not production-grade authentication.
+
+Check DAG import errors:
+
+```powershell
+docker compose exec airflow-dag-processor airflow dags list-import-errors
+```
+
+Do not run the old WSL `airflow standalone` scheduler alongside Docker Airflow.
 
 ## Troubleshooting
 
-Check service status:
+- **Consumer connects too early:** Kafka may still be starting. Check `docker compose ps` and `docker compose logs --tail=50 kafka consumer`. Confirm the consumer group eventually becomes `Stable` and lag returns to zero.
+- **Kafka port 9092 in use:** Check for another broker or process bound to the Windows port. Do not start the old standalone `mbta-kafka` container alongside Compose Kafka.
+- **Airflow UI unreachable:** Check `docker compose ps airflow-api-server`, the `127.0.0.1:8081:8080` port mapping, and `docker compose logs airflow-api-server`.
+- **Airflow permission error for password file:** Check the permissions of the mounted `/opt/airflow/auth` volume; don't expose admin passwords in shared logs.
+- **Collector says network not found:** Recreate only the manually profiled collector as shown above.
+- **PostgreSQL connection errors:** Confirm Windows PostgreSQL is running, host-container connectivity to `host.docker.internal:5432`, and the configured credentials. Avoid posting secrets in logs.
+- **Message replay:** `kafka_processed_messages` prevents duplicate observation loads for a previously processed `(topic, partition, offset)`, but not for identical observations separately published at new offsets.
 
-```powershell
-docker compose ps
-```
+## Related files
 
-Inspect recent errors:
-
-```powershell
-docker compose logs --tail=100 consumer
-docker compose logs --tail=100 kafka
-```
-
-If Kafka cannot bind to port 9092, identify the process already using the port.
-
-Do not start the previous standalone `mbta-kafka` container during normal operations.
-
-## Notes
-
-- Docker Compose controls the containerized services.
-- Airflow is managed separately in WSL.
-- PostgreSQL is managed separately on Windows.
-- The collector should not run simultaneously through Docker and Windows Task Scheduler.
-- Kafka startup order alone does not guarantee broker readiness.
-- Keep `.env` credentials out of Git.
+- [README.md](../README%5Bmidterm%5D.md) — architecture, setup and overview
+- `../streaming/consumer.py` — Kafka consumption and PostgreSQL transactions
+- `../streaming/producer.py` — Kafka publishing
+- `../airflow/dags/mbta_gtfs_refresh.py` — GTFS validation/refresh workflow

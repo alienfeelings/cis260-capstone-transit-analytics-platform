@@ -1,13 +1,16 @@
 .env
+.env.airflow
+*.pyc
 .venv/
 __pycache__/
-*.pyc
-data/
 .idea/
 .vscode/
-mbta_pipeline_before_gtfs_refresh.backup
 
+data/
 data/gtfs_incoming/
 data/gtfs_staging/
 
-.env.airflow
+mbta_pipeline_before_gtfs_refresh.backup
+mbta_pipeline_pre28G_20261128.backup
+README[midterm].md
+
