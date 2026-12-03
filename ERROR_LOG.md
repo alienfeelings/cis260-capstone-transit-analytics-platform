@@ -186,6 +186,16 @@ using Ctrl+C gives consumer.close() a chance to run properly.
     - Run one collector session = docker compose run --rm collector 
     - View consumer logs in real time = docker compose logs -f consumer
 
+    - run collector:
+    - docker compose --profile manual up -d collector
+    - stop collector:
+    - docker compose stop collector
+    - run producer:
+    - python -m streaming.producer
+
+    - When shutting down your entire platform, use:
+    - docker compose --profile manual down
+
 Airflow
 ====
 

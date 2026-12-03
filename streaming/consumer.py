@@ -25,9 +25,7 @@ from transformations.alerts_transform import (
     load_alert_records
 )
 
-
 logger = logging.getLogger(__name__)
-
 
 # ---------------------------------------------------------
 # PROJECT / DATABASE CONFIGURATION
@@ -266,27 +264,68 @@ def consume_realtime():
                 continue
 
 
+
             # -------------------------------------------------
-            # POSTGRESQL LOAD
+            # POSTGRESQL LOAD WITH KAFKA DEDUPLICATION
             # -------------------------------------------------
 
             try:
-
                 with connection.cursor() as cursor:
 
-                    stream["load"](
-                        cursor,
-                        [transformed_record]
+                    # Register this Kafka message's unique position.
+                    cursor.execute(
+                        """
+                        INSERT INTO public.kafka_processed_messages (
+                            topic,
+                            partition_id,
+                            message_offset
+                        )
+                        VALUES (%s, %s, %s)
+                        ON CONFLICT (
+                            topic,
+                            partition_id,
+                            message_offset
+                        )
+                        DO NOTHING
+                        RETURNING message_offset;
+                        """,
+                        (
+                            message.topic(),
+                            message.partition(),
+                            message.offset()
+                        )
                     )
 
+                    is_new_message = cursor.fetchone() is not None
+
+                    # Only load observations from new Kafka messages.
+                    if is_new_message:
+
+                        stream["load"](
+                            cursor,
+                            [transformed_record]
+                        )
+
+                # Commit the tracking record and observation together.
                 connection.commit()
 
-                logger.info(
-                    "Loaded %s %s into PostgreSQL.",
-                    record_type,
-                    record_id
-                )
+                if is_new_message:
 
+                    logger.info(
+                        "Loaded %s %s into PostgreSQL.",
+                        record_type,
+                        record_id
+                    )
+
+                else:
+
+                    logger.info(
+                        "Skipped previously processed Kafka message: "
+                        "topic=%s partition=%s offset=%s",
+                        message.topic(),
+                        message.partition(),
+                        message.offset()
+                    )
 
             except Exception:
 
@@ -298,14 +337,7 @@ def consume_realtime():
                     record_id
                 )
 
-                # IMPORTANT:
-                # Stop the consumer instead of processing
-                # later offsets.
-                #
-                # Because this Kafka offset was NOT committed,
-                # the message can be retried after restart.
                 raise
-
 
             # -------------------------------------------------
             # KAFKA OFFSET COMMIT
