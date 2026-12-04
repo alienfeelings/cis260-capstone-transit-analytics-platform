@@ -237,3 +237,40 @@ ON alerts(route_id);
 
 CREATE INDEX IF NOT EXISTS idx_alerts_collected_at
 ON alerts(collected_at);
+
+-- ============================================================
+-- KAFKA MESSAGE PROCESSING TRACKER
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.kafka_processed_messages (
+    topic TEXT NOT NULL,
+    partition_id INTEGER NOT NULL,
+    message_offset BIGINT NOT NULL,
+    processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    PRIMARY KEY (topic, partition_id, message_offset)
+);
+
+
+-- ============================================================
+-- AIRFLOW GTFS FEED STATE
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS public.mbta_gtfs_feed_state (
+    singleton_id SMALLINT PRIMARY KEY
+        DEFAULT 1 CHECK (singleton_id = 1),
+
+    last_validated_hashes JSONB,
+    last_validated_at TIMESTAMPTZ,
+    last_validated_feed_version TEXT,
+
+    last_committed_hashes JSONB,
+    last_committed_at TIMESTAMPTZ,
+    last_committed_feed_version TEXT
+);
+
+
+-- Initialize the single feed-state row.
+INSERT INTO public.mbta_gtfs_feed_state (singleton_id)
+VALUES (1)
+ON CONFLICT (singleton_id) DO NOTHING;
